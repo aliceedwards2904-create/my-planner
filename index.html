@@ -3,160 +3,1285 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <!-- Makes it behave like an iPhone app when added to Home Screen -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="My Planner" />
-  <title>My Planner</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Quest Planner" />
+  <title>Quest Planner</title>
   <style>
     :root {
-      --bg: #f5f5f7;
+      --bg: #fff9f5;
       --card: #ffffff;
-      --primary: #007aff;
-      --text: #1c1c1e;
-      --muted: #8e8e93;
-      --border: #e5e5ea;
+      --primary: #ff6b6b;
+      --secondary: #4ecdc4;
+      --accent: #ffd166;
+      --purple: #845ec2;
+      --blue: #3b82f6;
+      --green: #10b981;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #f1e8e2;
+      --shadow: 0 6px 18px rgba(31, 41, 55, 0.06);
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px 16px 80px; }
-    h1 { font-size: 28px; margin: 0 0 16px; }
-    .card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; }
-    input[type="date"], input[type="text"] {
-      width: 100%; padding: 12px; font-size: 16px; border: 1px solid var(--border);
-      border-radius: 10px; background: #fafafa; outline: none;
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
-    .add-row { display: flex; gap: 8px; margin-top: 10px; }
-    button {
-      background: var(--primary); color: white; border: none; border-radius: 10px;
-      padding: 0 18px; font-size: 16px; font-weight: 600; cursor: pointer;
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
     }
-    ul { list-style: none; padding: 0; margin: 0; }
-    li {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 0; border-bottom: 1px solid var(--border);
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff9a5a 50%, #ffd166 100%);
+      color: white;
+      padding: 48px 18px 20px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 8px 20px rgba(255, 107, 107, 0.25);
     }
-    li:last-child { border-bottom: none; }
-    .task-left { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; }
-    .task-left input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); }
-    .done { text-decoration: line-through; color: var(--muted); }
-    .delete-btn { background: none; color: #ff3b30; font-size: 18px; padding: 4px 8px; }
-    .empty { color: var(--muted); text-align: center; padding: 20px 0; font-size: 15px; }
+
+    .topbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.4px;
+    }
+
+    .app-sub {
+      font-size: 13px;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .points-pill {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .container {
+      padding: 16px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .badge-green { background: #d1fae5; color: #065f46; }
+    .badge-purple { background: #ede9fe; color: #5b21b6; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+
+    /* Calendar */
+    .cal-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .cal-month {
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .icon-btn {
+      background: #f3f4f6;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .cal-weekdays, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-weekdays div {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.1s ease;
+    }
+
+    .cal-day:active { transform: scale(0.94); }
+    .cal-day.empty { background: transparent; cursor: default; }
+    .cal-day.selected { border-color: var(--text); box-shadow: 0 0 0 2px rgba(31,41,55,0.12); }
+    .cal-day.today::after {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--primary);
+      position: absolute;
+      top: 4px;
+    }
+
+    .cal-day.partial { background: #fef3c7; color: #92400e; }
+    .cal-day.complete {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: white;
+    }
+
+    .cal-dots {
+      display: flex;
+      gap: 2px;
+      margin-top: 2px;
+      height: 5px;
+    }
+
+    .dot-bike { width: 5px; height: 5px; border-radius: 50%; background: #2563eb; }
+    .cal-day.complete .dot-bike { background: #ffffff; }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .swatches { display: flex; gap: 6px; }
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid white;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+      cursor: pointer;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: #f3f4f6;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4ecdc4, #10b981);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill-blue {
+      background: linear-gradient(90deg, #3b82f6, #845ec2);
+    }
+
+    /* Task Items */
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      border-radius: 14px;
+      background: #fafafa;
+      margin-bottom: 8px;
+      border: 1.5px solid #f0f0f0;
+      transition: all 0.15s ease;
+    }
+
+    .task-item.checked {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .check-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2.5px solid #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      color: white;
+      background: white;
+      flex-shrink: 0;
+    }
+
+    .task-item.checked .check-box {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .task-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .task-item.checked .task-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .task-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pts-tag {
+      font-size: 12px;
+      font-weight: 800;
+      color: #d97706;
+      background: #fef3c7;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    /* Inputs & Buttons */
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"], input[type="number"], select {
+      flex: 1;
+      min-width: 120px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #e5e7eb;
+      font-size: 15px;
+      background: #ffffff;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--primary); }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-secondary { background: var(--secondary); }
+    .btn-purple { background: var(--purple); }
+    .btn-blue { background: var(--blue); }
+    .btn-outline {
+      background: white;
+      color: var(--text);
+      border: 1.5px solid #e5e7eb;
+    }
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    /* Rewards Grid */
+    .reward-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fde68a;
+      margin-bottom: 10px;
+    }
+
+    .reward-title { font-weight: 800; font-size: 15px; }
+    .reward-sub { font-size: 12px; color: #92400e; margin-top: 2px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px 20px;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+
+    .nav-btn .nav-icon { font-size: 20px; }
+    .nav-btn.active { color: var(--primary); background: #fff1f2; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #1f2937;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .small-note { font-size: 12px; color: var(--muted); line-height: 1.4; }
   </style>
 </head>
 <body>
 
-  <h1>My Planner</h1>
+  <div id="toast" class="toast">🎉 +10 Points!</div>
 
-  <!-- Date Picker Card -->
-  <div class="card">
-    <label for="datePicker">Select Date</label>
-    <input type="date" id="datePicker" />
-  </div>
-
-  <!-- Add Task Card -->
-  <div class="card">
-    <label for="taskInput">New Task for Selected Day</label>
-    <div class="add-row">
-      <input type="text" id="taskInput" placeholder="e.g., Buy groceries, Call dentist..." />
-      <button id="addBtn">Add</button>
+  <!-- Header -->
+  <div class="topbar">
+    <div class="topbar-row">
+      <div>
+        <h1 class="app-title">Quest Planner</h1>
+        <div class="app-sub" id="headerSubtitle">Level up your real life</div>
+      </div>
+      <div class="points-pill">⭐ <span id="pointsDisplay">0</span> pts</div>
     </div>
   </div>
 
-  <!-- Tasks List Card -->
-  <div class="card">
-    <label id="listHeading">Tasks</label>
-    <ul id="taskList"></ul>
+  <div class="container">
+
+    <!-- TAB 1: TODAY / DAILY HUB + COLOUR-IN CALENDAR -->
+    <div id="tab-today" class="section active">
+
+      <!-- Monthly Colour-In Calendar -->
+      <div class="card">
+        <div class="cal-nav">
+          <button class="icon-btn" id="prevMonthBtn">◀</button>
+          <div class="cal-month" id="calMonthLabel">Month Year</div>
+          <button class="icon-btn" id="nextMonthBtn">▶</button>
+        </div>
+        <div class="cal-weekdays">
+          <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+
+        <div class="swatch-row">
+          <span>Colour selected day:</span>
+          <div class="swatches">
+            <div class="swatch" style="background:#f9fafb;" title="Auto" onclick="setCustomDayColor('')"></div>
+            <div class="swatch" style="background:#fda4af;" onclick="setCustomDayColor('#fda4af')"></div>
+            <div class="swatch" style="background:#fde047;" onclick="setCustomDayColor('#fde047')"></div>
+            <div class="swatch" style="background:#6ee7b7;" onclick="setCustomDayColor('#6ee7b7')"></div>
+            <div class="swatch" style="background:#93c5fd;" onclick="setCustomDayColor('#93c5fd')"></div>
+            <div class="swatch" style="background:#d8b4fe;" onclick="setCustomDayColor('#d8b4fe')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Progress & All-Clear Bonus -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="selectedDateHeading">📅 Today's Quests</h2>
+          <span class="badge" id="allClearBadge">All-Clear Bonus: +25 pts</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-fill" id="dailyProgressBar" style="width: 0%;"></div>
+        </div>
+        <div class="small-note" id="dailyProgressText">0 of 0 daily tasks complete</div>
+
+        <div id="dailyTaskList" style="margin-top: 12px;"></div>
+
+        <!-- Add One-Off Task for Selected Day -->
+        <div class="input-row">
+          <input type="text" id="extraTaskInput" placeholder="Add extra task for this day..." />
+          <input type="number" id="extraTaskPts" value="15" min="1" max="500" style="max-width:78px;" />
+          <button class="btn" id="addExtraTaskBtn">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: MISSIONS, EXERCISE BIKE & SIDE QUESTS -->
+    <div id="tab-quests" class="section">
+
+      <!-- Exercise Bike Challenge -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🚴 Exercise Bike Challenge</h2>
+          <span class="badge badge-blue" id="bikeTotalBadge">0 / 500 mins</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-fill progress-fill-blue" id="bikeProgressBar" style="width: 0%;"></div>
+        </div>
+        <div class="small-note" id="bikeSubtitle">Earn 1 pt per minute cycled!</div>
+
+        <div class="input-row">
+          <input type="number" id="bikeMinsInput" placeholder="Minutes ridden (e.g. 20)" min="1" max="300" />
+          <button class="btn btn-blue" id="logBikeBtn">+ Log Ride</button>
+        </div>
+
+        <div id="bikeHistoryList" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- Longer-Term Missions -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏆 Longer-Term Missions</h2>
+          <span class="badge badge-purple">Big Milestones</span>
+        </div>
+        <div id="missionsList"></div>
+        <div class="input-row">
+          <input type="text" id="newMissionTitle" placeholder="New mission (e.g. Meal prep 4 weeks)" />
+          <input type="number" id="newMissionSteps" value="4" min="1" max="100" style="max-width:75px;" title="Total steps" />
+          <input type="number" id="newMissionPts" value="100" min="5" max="2000" style="max-width:80px;" title="Reward points" />
+          <button class="btn btn-purple" id="addMissionBtn">+ Add</button>
+        </div>
+      </div>
+
+      <!-- Side Quests -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🧭 Side Quests</h2>
+          <span class="badge">One-Off Wins</span>
+        </div>
+        <div id="sideQuestsList"></div>
+        <div class="input-row">
+          <input type="text" id="newSideQuestTitle" placeholder="New side quest (e.g. Book haircut)" />
+          <input type="number" id="newSideQuestPts" value="30" min="5" max="1000" style="max-width:80px;" />
+          <button class="btn btn-secondary" id="addSideQuestBtn">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: REWARDS SHOP -->
+    <div id="tab-rewards" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎁 Rewards Shop</h2>
+          <span class="badge badge-green">Balance: <span id="shopPointsDisplay">0</span> pts</span>
+        </div>
+        <p class="small-note" style="margin-top:0;">Cash in your hard-earned points for guilt-free gaming, treats, and relaxation!</p>
+
+        <div id="rewardsList"></div>
+
+        <div class="input-row">
+          <input type="text" id="newRewardTitle" placeholder="New reward (e.g. 1 hr ARC Raiders)" />
+          <input type="number" id="newRewardCost" value="80" min="5" max="5000" style="max-width:85px;" />
+          <button class="btn" id="addRewardBtn">+ Add</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📜 Redeemed History</h2>
+        </div>
+        <div id="redeemedHistory" class="small-note">No rewards cashed in yet. Complete some quests first!</div>
+      </div>
+    </div>
+
+    <!-- TAB 4: CUSTOMISE & BACKUP -->
+    <div id="tab-custom" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">⚙️ Edit Daily Routine</h2>
+        </div>
+        <p class="small-note" style="margin-top:0;">These tasks automatically appear on every day's checklist.</p>
+        <div id="templateTasksList"></div>
+        <div class="input-row">
+          <input type="text" id="newTemplateTitle" placeholder="New daily habit (e.g. Walk & feed dog)" />
+          <input type="number" id="newTemplatePts" value="15" min="1" max="500" style="max-width:80px;" />
+          <button class="btn" id="addTemplateBtn">+ Add</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎯 Bonus & Bike Goal Settings</h2>
+        </div>
+        <div class="input-row">
+          <div style="flex:1;">
+            <div class="small-note">All-Clear Daily Bonus (pts)</div>
+            <input type="number" id="settingBonusPts" min="0" max="1000" style="width:100%; margin-top:4px;" />
+          </div>
+          <div style="flex:1;">
+            <div class="small-note">Bike Challenge Goal (mins)</div>
+            <input type="number" id="settingBikeGoal" min="10" max="10000" style="width:100%; margin-top:4px;" />
+          </div>
+        </div>
+        <button class="btn btn-secondary" id="saveSettingsBtn" style="margin-top:10px; width:100%;">Save Settings</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">💾 Offline Backup & Restore</h2>
+        </div>
+        <p class="small-note" style="margin-top:0;">Everything saves automatically on your iPhone. Export a backup copy anytime for peace of mind.</p>
+        <div class="input-row">
+          <button class="btn btn-outline" id="exportBackupBtn" style="flex:1;">Copy Backup Code</button>
+          <button class="btn btn-outline" id="importBackupBtn" style="flex:1;">Restore Backup</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-today">
+      <span class="nav-icon">📅</span>
+      <span>Today</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-quests">
+      <span class="nav-icon">🚴</span>
+      <span>Quests & Bike</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-rewards">
+      <span class="nav-icon">🎁</span>
+      <span>Rewards</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-custom">
+      <span class="nav-icon">⚙️</span>
+      <span>Customise</span>
+    </button>
+  </nav>
+
   <script>
-    const datePicker = document.getElementById("datePicker");
-    const taskInput = document.getElementById("taskInput");
-    const addBtn = document.getElementById("addBtn");
-    const taskList = document.getElementById("taskList");
-    const listHeading = document.getElementById("listHeading");
+    const STORAGE_KEY = "questPlannerData_v1";
 
-    // Set default date to today
-    const today = new Date().toISOString().split("T")[0];
-    datePicker.value = today;
-
-    // Load saved tasks from phone/browser storage
-    let tasksByDate = JSON.parse(localStorage.getItem("myPlannerTasks") || "{}");
-
-    function saveTasks() {
-      localStorage.setItem("myPlannerTasks", JSON.stringify(tasksByDate));
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
     }
 
-    function renderTasks() {
-      const selectedDate = datePicker.value;
-      listHeading.textContent = `Tasks for ${selectedDate}`;
-      const tasks = tasksByDate[selectedDate] || [];
-      taskList.innerHTML = "";
+    const defaultData = {
+      points: 40,
+      allClearBonus: 25,
+      bikeGoal: 500,
+      dailyTemplates: [
+        { id: "t1", title: "Walk, feed & care for dog", pts: 15 },
+        { id: "t2", title: "15-min house tidy reset", pts: 15 },
+        { id: "t3", title: "Healthy meal / water check", pts: 10 },
+        { id: "t4", title: "Quality time / check-in with partner", pts: 15 },
+        { id: "t5", title: "Self-care / movement", pts: 15 }
+      ],
+      days: {}, // { "YYYY-MM-DD": { completedIds: [], extraTasks: [{id, title, pts, done}], bonusClaimed: false, customColor: "" } }
+      bikeLogs: [], // [{ id, date, mins }]
+      missions: [
+        { id: "m1", title: "Plan & prep meals for the week", current: 1, target: 4, pts: 120 },
+        { id: "m2", title: "Declutter & refresh living spaces", current: 0, target: 3, pts: 100 }
+      ],
+      sideQuests: [
+        { id: "sq1", title: "Book & get a haircut", pts: 40, done: false },
+        { id: "sq2", title: "Deep clean dog's bed & toys", pts: 30, done: false },
+        { id: "sq3", title: "Plan a fun date night / activity", pts: 45, done: false }
+      ],
+      rewards: [
+        { id: "r1", title: "60 mins ARC Raiders or Waterpark Simulator", cost: 75 },
+        { id: "r2", title: "Favourite takeaway / fancy coffee treat", cost: 120 },
+        { id: "r3", title: "Guilt-free lazy gaming afternoon", cost: 200 }
+      ],
+      redeemed: []
+    };
 
-      if (tasks.length === 0) {
-        taskList.innerHTML = `<div class="empty">No tasks scheduled for this day.</div>`;
-        return;
+    let state = loadState();
+    let selectedDate = getTodayStr();
+    let viewYear = new Date().getFullYear();
+    let viewMonth = new Date().getMonth();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultData));
+        return { ...JSON.parse(JSON.stringify(defaultData)), ...JSON.parse(raw) };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateHeader();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function getDayRecord(dateStr) {
+      if (!state.days[dateStr]) {
+        state.days[dateStr] = {
+          completedIds: [],
+          extraTasks: [],
+          bonusClaimed: false,
+          customColor: ""
+        };
+      }
+      return state.days[dateStr];
+    }
+
+    function updateHeader() {
+      document.getElementById("pointsDisplay").textContent = state.points;
+      document.getElementById("shopPointsDisplay").textContent = state.points;
+      document.getElementById("allClearBadge").textContent = `All-Clear Bonus: +${state.allClearBonus} pts`;
+    }
+
+    // Navigation Tabs
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        renderAll();
+      });
+    });
+
+    // Calendar Rendering
+    function renderCalendar() {
+      const grid = document.getElementById("calGrid");
+      const label = document.getElementById("calMonthLabel");
+      const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      label.textContent = `${monthNames[viewMonth]} ${viewYear}`;
+      grid.innerHTML = "";
+
+      const firstDay = new Date(viewYear, viewMonth, 1).getDay(); // 0 Sun .. 6 Sat
+      const startOffset = (firstDay + 6) % 7; // Monday first
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const todayStr = getTodayStr();
+
+      for (let i = 0; i < startOffset; i++) {
+        const empty = document.createElement("div");
+        empty.className = "cal-day empty";
+        grid.appendChild(empty);
       }
 
-      tasks.forEach((task, index) => {
-        const li = document.createElement("li");
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const cell = document.createElement("div");
+        cell.className = "cal-day";
+        if (dateStr === selectedDate) cell.classList.add("selected");
+        if (dateStr === todayStr) cell.classList.add("today");
+
+        const rec = state.days[dateStr];
+        const totalTasks = state.dailyTemplates.length + (rec ? rec.extraTasks.length : 0);
+        const doneTemplates = rec ? rec.completedIds.filter(id => state.dailyTemplates.some(t => t.id === id)).length : 0;
+        const doneExtras = rec ? rec.extraTasks.filter(t => t.done).length : 0;
+        const doneCount = doneTemplates + doneExtras;
+
+        if (rec && rec.customColor) {
+          cell.style.background = rec.customColor;
+        } else if (totalTasks > 0 && doneCount === totalTasks) {
+          cell.classList.add("complete");
+        } else if (doneCount > 0) {
+          cell.classList.add("partial");
+        }
+
+        const num = document.createElement("span");
+        num.textContent = (totalTasks > 0 && doneCount === totalTasks) ? `★${d}` : d;
+        cell.appendChild(num);
+
+        const dots = document.createElement("div");
+        dots.className = "cal-dots";
+        const rodeBike = state.bikeLogs.some(b => b.date === dateStr);
+        if (rodeBike) {
+          const bDot = document.createElement("span");
+          bDot.className = "dot-bike";
+          dots.appendChild(bDot);
+        }
+        cell.appendChild(dots);
+
+        cell.onclick = () => {
+          selectedDate = dateStr;
+          renderToday();
+          renderCalendar();
+        };
+
+        grid.appendChild(cell);
+      }
+    }
+
+    window.setCustomDayColor = function(color) {
+      const rec = getDayRecord(selectedDate);
+      rec.customColor = color;
+      saveState();
+      renderCalendar();
+    };
+
+    document.getElementById("prevMonthBtn").onclick = () => {
+      viewMonth--;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      renderCalendar();
+    };
+
+    document.getElementById("nextMonthBtn").onclick = () => {
+      viewMonth++;
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderCalendar();
+    };
+
+    // Render Selected Day Tasks
+    function renderToday() {
+      const rec = getDayRecord(selectedDate);
+      const isToday = selectedDate === getTodayStr();
+      document.getElementById("selectedDateHeading").textContent = isToday ? "📅 Today's Quests" : `📅 Quests for ${selectedDate}`;
+
+      const list = document.getElementById("dailyTaskList");
+      list.innerHTML = "";
+
+      const allItems = [
+        ...state.dailyTemplates.map(t => ({
+          id: t.id,
+          title: t.title,
+          pts: t.pts,
+          done: rec.completedIds.includes(t.id),
+          isTemplate: true
+        })),
+        ...rec.extraTasks.map(t => ({
+          id: t.id,
+          title: t.title,
+          pts: t.pts,
+          done: t.done,
+          isTemplate: false
+        }))
+      ];
+
+      allItems.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "task-item" + (item.done ? " checked" : "");
 
         const left = document.createElement("div");
         left.className = "task-left";
-        left.onclick = () => toggleTask(index);
+        left.onclick = () => toggleDayTask(item);
 
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.checked = task.done;
+        const box = document.createElement("div");
+        box.className = "check-box";
+        box.textContent = item.done ? "✓" : "";
 
-        const span = document.createElement("span");
-        span.textContent = task.text;
-        if (task.done) span.className = "done";
+        const info = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "task-title";
+        title.textContent = item.title;
+        info.appendChild(title);
 
-        left.appendChild(checkbox);
-        left.appendChild(span);
+        left.appendChild(box);
+        left.appendChild(info);
 
-        const delBtn = document.createElement("button");
-        delBtn.className = "delete-btn";
-        delBtn.textContent = "✕";
-        delBtn.onclick = () => deleteTask(index);
+        const right = document.createElement("div");
+        right.style.display = "flex";
+        right.style.alignItems = "center";
+        right.style.gap = "6px";
 
-        li.appendChild(left);
-        li.appendChild(delBtn);
-        taskList.appendChild(li);
+        const pts = document.createElement("span");
+        pts.className = "pts-tag";
+        pts.textContent = `+${item.pts} pts`;
+        right.appendChild(pts);
+
+        if (!item.isTemplate) {
+          const del = document.createElement("button");
+          del.className = "btn btn-danger";
+          del.textContent = "✕";
+          del.onclick = () => deleteExtraTask(item.id);
+          right.appendChild(del);
+        }
+
+        row.appendChild(left);
+        row.appendChild(right);
+        list.appendChild(row);
+      });
+
+      const doneCount = allItems.filter(i => i.done).length;
+      const totalCount = allItems.length;
+      const pct = totalCount === 0 ? 0 : Math.round((doneCount / totalCount) * 100);
+      document.getElementById("dailyProgressBar").style.width = `${pct}%`;
+      document.getElementById("dailyProgressText").textContent =
+        rec.bonusClaimed
+          ? `🌟 All ${totalCount} tasks done! +${state.allClearBonus} bonus pts claimed!`
+          : `${doneCount} of ${totalCount} tasks complete (${pct}%)`;
+    }
+
+    function toggleDayTask(item) {
+      const rec = getDayRecord(selectedDate);
+      if (item.isTemplate) {
+        const idx = rec.completedIds.indexOf(item.id);
+        if (idx === -1) {
+          rec.completedIds.push(item.id);
+          state.points += Number(item.pts);
+          showToast(`✨ +${item.pts} pts!`);
+        } else {
+          rec.completedIds.splice(idx, 1);
+          state.points = Math.max(0, state.points - Number(item.pts));
+        }
+      } else {
+        const task = rec.extraTasks.find(t => t.id === item.id);
+        if (task) {
+          task.done = !task.done;
+          if (task.done) {
+            state.points += Number(task.pts);
+            showToast(`✨ +${task.pts} pts!`);
+          } else {
+            state.points = Math.max(0, state.points - Number(task.pts));
+          }
+        }
+      }
+
+      // Check All-Clear Bonus
+      const totalTasks = state.dailyTemplates.length + rec.extraTasks.length;
+      const doneTemplates = rec.completedIds.filter(id => state.dailyTemplates.some(t => t.id === id)).length;
+      const doneExtras = rec.extraTasks.filter(t => t.done).length;
+      const allDone = totalTasks > 0 && (doneTemplates + doneExtras === totalTasks);
+
+      if (allDone && !rec.bonusClaimed) {
+        rec.bonusClaimed = true;
+        state.points += Number(state.allClearBonus);
+        showToast(`🎉 ALL CLEAR! +${state.allClearBonus} Bonus Pts!`);
+      } else if (!allDone && rec.bonusClaimed) {
+        rec.bonusClaimed = false;
+        state.points = Math.max(0, state.points - Number(state.allClearBonus));
+      }
+
+      saveState();
+      renderToday();
+      renderCalendar();
+    }
+
+    document.getElementById("addExtraTaskBtn").onclick = () => {
+      const input = document.getElementById("extraTaskInput");
+      const ptsInput = document.getElementById("extraTaskPts");
+      const title = input.value.trim();
+      const pts = Math.max(1, parseInt(ptsInput.value || "15", 10));
+      if (!title) return;
+
+      const rec = getDayRecord(selectedDate);
+      rec.extraTasks.push({ id: "ex_" + Date.now(), title, pts, done: false });
+      if (rec.bonusClaimed) {
+        rec.bonusClaimed = false;
+        state.points = Math.max(0, state.points - Number(state.allClearBonus));
+      }
+      input.value = "";
+      saveState();
+      renderToday();
+      renderCalendar();
+    };
+
+    function deleteExtraTask(id) {
+      const rec = getDayRecord(selectedDate);
+      const idx = rec.extraTasks.findIndex(t => t.id === id);
+      if (idx !== -1) {
+        if (rec.extraTasks[idx].done) {
+          state.points = Math.max(0, state.points - Number(rec.extraTasks[idx].pts));
+        }
+        rec.extraTasks.splice(idx, 1);
+        saveState();
+        renderToday();
+        renderCalendar();
+      }
+    }
+
+    // Exercise Bike & Quests
+    function renderQuests() {
+      const totalMins = state.bikeLogs.reduce((sum, b) => sum + Number(b.mins), 0);
+      const goal = Number(state.bikeGoal) || 500;
+      const pct = Math.min(100, Math.round((totalMins / goal) * 100));
+
+      document.getElementById("bikeTotalBadge").textContent = `${totalMins} / ${goal} mins`;
+      document.getElementById("bikeProgressBar").style.width = `${pct}%`;
+      document.getElementById("bikeSubtitle").textContent =
+        totalMins >= goal
+          ? `🏆 Goal smashed (${totalMins} mins)! Keep building your record!`
+          : `${goal - totalMins} mins to reach your ${goal}-minute milestone (1 pt/min).`;
+
+      const bikeList = document.getElementById("bikeHistoryList");
+      bikeList.innerHTML = "";
+      state.bikeLogs.slice().reverse().slice(0, 5).forEach(log => {
+        const div = document.createElement("div");
+        div.className = "task-item";
+        div.innerHTML = `<div><strong>🚴 ${log.mins} mins</strong> <span class="small-note">on ${log.date}</span></div><span class="pts-tag">+${log.mins} pts</span>`;
+        bikeList.appendChild(div);
+      });
+
+      // Missions
+      const mList = document.getElementById("missionsList");
+      mList.innerHTML = "";
+      state.missions.forEach((m, idx) => {
+        const done = m.current >= m.target;
+        const mPct = Math.min(100, Math.round((m.current / m.target) * 100));
+        const card = document.createElement("div");
+        card.className = "task-item" + (done ? " checked" : "");
+        card.style.flexDirection = "column";
+        card.style.alignItems = "stretch";
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="task-title">${m.title}</div>
+            <span class="pts-tag">+${m.pts} pts</span>
+          </div>
+          <div class="progress-wrap"><div class="progress-fill" style="width:${mPct}%"></div></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+            <span class="small-note">Step ${m.current} of ${m.target}</span>
+            <div style="display:flex; gap:6px;">
+              ${!done ? `<button class="btn btn-purple" style="padding:6px 12px; font-size:12px;" onclick="advanceMission(${idx})">+1 Step</button>` : `<span class="badge badge-green">Completed!</span>`}
+              <button class="btn btn-danger" onclick="deleteMission(${idx})">✕</button>
+            </div>
+          </div>
+        `;
+        mList.appendChild(card);
+      });
+
+      // Side Quests
+      const sqList = document.getElementById("sideQuestsList");
+      sqList.innerHTML = "";
+      state.sideQuests.forEach((sq, idx) => {
+        const row = document.createElement("div");
+        row.className = "task-item" + (sq.done ? " checked" : "");
+        row.innerHTML = `
+          <div class="task-left" onclick="toggleSideQuest(${idx})">
+            <div class="check-box">${sq.done ? "✓" : ""}</div>
+            <div class="task-title">${sq.title}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="pts-tag">+${sq.pts} pts</span>
+            <button class="btn btn-danger" onclick="deleteSideQuest(${idx})">✕</button>
+          </div>
+        `;
+        sqList.appendChild(row);
       });
     }
 
-    function addTask() {
-      const text = taskInput.value.trim();
-      if (!text) return;
-      const date = datePicker.value;
-      if (!tasksByDate[date]) tasksByDate[date] = [];
-      tasksByDate[date].push({ text, done: false });
-      taskInput.value = "";
-      saveTasks();
-      renderTasks();
+    document.getElementById("logBikeBtn").onclick = () => {
+      const input = document.getElementById("bikeMinsInput");
+      const mins = parseInt(input.value, 10);
+      if (!mins || mins <= 0) return;
+      state.bikeLogs.push({ id: "b_" + Date.now(), date: selectedDate, mins });
+      state.points += mins;
+      input.value = "";
+      saveState();
+      showToast(`🚴 +${mins} mins & +${mins} pts!`);
+      renderQuests();
+      renderCalendar();
+    };
+
+    window.advanceMission = function(idx) {
+      const m = state.missions[idx];
+      if (m.current < m.target) {
+        m.current++;
+        if (m.current === m.target) {
+          state.points += Number(m.pts);
+          showToast(`🏆 Mission Complete! +${m.pts} pts!`);
+        } else {
+          showToast(`🔥 Mission progress: ${m.current}/${m.target}`);
+        }
+        saveState();
+        renderQuests();
+      }
+    };
+
+    window.deleteMission = function(idx) {
+      state.missions.splice(idx, 1);
+      saveState();
+      renderQuests();
+    };
+
+    document.getElementById("addMissionBtn").onclick = () => {
+      const title = document.getElementById("newMissionTitle").value.trim();
+      const target = Math.max(1, parseInt(document.getElementById("newMissionSteps").value || "4", 10));
+      const pts = Math.max(5, parseInt(document.getElementById("newMissionPts").value || "100", 10));
+      if (!title) return;
+      state.missions.push({ id: "m_" + Date.now(), title, current: 0, target, pts });
+      document.getElementById("newMissionTitle").value = "";
+      saveState();
+      renderQuests();
+    };
+
+    window.toggleSideQuest = function(idx) {
+      const sq = state.sideQuests[idx];
+      sq.done = !sq.done;
+      if (sq.done) {
+        state.points += Number(sq.pts);
+        showToast(`🧭 Side Quest Complete! +${sq.pts} pts!`);
+      } else {
+        state.points = Math.max(0, state.points - Number(sq.pts));
+      }
+      saveState();
+      renderQuests();
+    };
+
+    window.deleteSideQuest = function(idx) {
+      state.sideQuests.splice(idx, 1);
+      saveState();
+      renderQuests();
+    };
+
+    document.getElementById("addSideQuestBtn").onclick = () => {
+      const title = document.getElementById("newSideQuestTitle").value.trim();
+      const pts = Math.max(5, parseInt(document.getElementById("newSideQuestPts").value || "30", 10));
+      if (!title) return;
+      state.sideQuests.push({ id: "sq_" + Date.now(), title, pts, done: false });
+      document.getElementById("newSideQuestTitle").value = "";
+      saveState();
+      renderQuests();
+    };
+
+    // Rewards Shop
+    function renderRewards() {
+      const list = document.getElementById("rewardsList");
+      list.innerHTML = "";
+      state.rewards.forEach((r, idx) => {
+        const canAfford = state.points >= r.cost;
+        const card = document.createElement("div");
+        card.className = "reward-card";
+        card.innerHTML = `
+          <div>
+            <div class="reward-title">${r.title}</div>
+            <div class="reward-sub">Cost: ${r.cost} pts</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="btn" style="${canAfford ? "" : "opacity:0.45;"}" onclick="redeemReward(${idx})">Redeem</button>
+            <button class="btn btn-danger" onclick="deleteReward(${idx})">✕</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      const hist = document.getElementById("redeemedHistory");
+      if (state.redeemed.length === 0) {
+        hist.textContent = "No rewards cashed in yet. Complete some quests first!";
+      } else {
+        hist.innerHTML = state.redeemed.slice().reverse().slice(0, 10)
+          .map(h => `• <strong>${h.title}</strong> (${h.cost} pts) — ${h.date}`)
+          .join("<br/>");
+      }
     }
 
-    function toggleTask(index) {
-      const date = datePicker.value;
-      tasksByDate[date][index].done = !tasksByDate[date][index].done;
-      saveTasks();
-      renderTasks();
+    window.redeemReward = function(idx) {
+      const r = state.rewards[idx];
+      if (state.points < r.cost) {
+        showToast(`Need ${r.cost - state.points} more pts!`);
+        return;
+      }
+      state.points -= Number(r.cost);
+      state.redeemed.push({ title: r.title, cost: r.cost, date: getTodayStr() });
+      saveState();
+      showToast(`🎉 Redeemed: ${r.title}!`);
+      renderRewards();
+    };
+
+    window.deleteReward = function(idx) {
+      state.rewards.splice(idx, 1);
+      saveState();
+      renderRewards();
+    };
+
+    document.getElementById("addRewardBtn").onclick = () => {
+      const title = document.getElementById("newRewardTitle").value.trim();
+      const cost = Math.max(5, parseInt(document.getElementById("newRewardCost").value || "80", 10));
+      if (!title) return;
+      state.rewards.push({ id: "r_" + Date.now(), title, cost });
+      document.getElementById("newRewardTitle").value = "";
+      saveState();
+      renderRewards();
+    };
+
+    // Customise & Settings
+    function renderCustomise() {
+      const list = document.getElementById("templateTasksList");
+      list.innerHTML = "";
+      state.dailyTemplates.forEach((t, idx) => {
+        const row = document.createElement("div");
+        row.className = "task-item";
+        row.innerHTML = `
+          <div>
+            <div class="task-title">${t.title}</div>
+            <div class="task-meta">+${t.pts} pts per day</div>
+          </div>
+          <button class="btn btn-danger" onclick="deleteTemplate(${idx})">Remove</button>
+        `;
+        list.appendChild(row);
+      });
+
+      document.getElementById("settingBonusPts").value = state.allClearBonus;
+      document.getElementById("settingBikeGoal").value = state.bikeGoal;
     }
 
-    function deleteTask(index) {
-      const date = datePicker.value;
-      tasksByDate[date].splice(index, 1);
-      saveTasks();
-      renderTasks();
+    window.deleteTemplate = function(idx) {
+      state.dailyTemplates.splice(idx, 1);
+      saveState();
+      renderCustomise();
+      renderToday();
+      renderCalendar();
+    };
+
+    document.getElementById("addTemplateBtn").onclick = () => {
+      const title = document.getElementById("newTemplateTitle").value.trim();
+      const pts = Math.max(1, parseInt(document.getElementById("newTemplatePts").value || "15", 10));
+      if (!title) return;
+      state.dailyTemplates.push({ id: "t_" + Date.now(), title, pts });
+      document.getElementById("newTemplateTitle").value = "";
+      saveState();
+      renderCustomise();
+      renderToday();
+      renderCalendar();
+    };
+
+    document.getElementById("saveSettingsBtn").onclick = () => {
+      state.allClearBonus = Math.max(0, parseInt(document.getElementById("settingBonusPts").value || "25", 10));
+      state.bikeGoal = Math.max(10, parseInt(document.getElementById("settingBikeGoal").value || "500", 10));
+      saveState();
+      showToast("✅ Settings saved!");
+      renderAll();
+    };
+
+    document.getElementById("exportBackupBtn").onclick = async () => {
+      const backupStr = JSON.stringify(state);
+      try {
+        await navigator.clipboard.writeText(backupStr);
+        showToast("📋 Backup copied to clipboard!");
+      } catch (e) {
+        prompt("Copy this backup code and save it in Notes:", backupStr);
+      }
+    };
+
+    document.getElementById("importBackupBtn").onclick = () => {
+      const pasted = prompt("Paste your saved backup code here:");
+      if (!pasted) return;
+      try {
+        const parsed = JSON.parse(pasted);
+        if (parsed && typeof parsed.points === "number") {
+          state = { ...JSON.parse(JSON.stringify(defaultData)), ...parsed };
+          saveState();
+          renderAll();
+          showToast("✅ Backup restored!");
+        } else {
+          alert("That backup code didn't look valid.");
+        }
+      } catch (e) {
+        alert("Could not read that backup code.");
+      }
+    };
+
+    function renderAll() {
+      updateHeader();
+      renderCalendar();
+      renderToday();
+      renderQuests();
+      renderRewards();
+      renderCustomise();
     }
 
-    addBtn.addEventListener("click", addTask);
-    taskInput.addEventListener("keypress", (e) => { if (e.key === "Enter") addTask(); });
-    datePicker.addEventListener("change", renderTasks);
-
-    renderTasks();
+    renderAll();
   </script>
 </body>
 </html>
