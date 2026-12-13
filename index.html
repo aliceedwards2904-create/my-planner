@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- Makes it behave like an iPhone app when added to Home Screen -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="My Planner" />
+  <title>My Planner</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --primary: #007aff;
+      --text: #1c1c1e;
+      --muted: #8e8e93;
+      --border: #e5e5ea;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px 16px 80px; }
+    h1 { font-size: 28px; margin: 0 0 16px; }
+    .card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; }
+    input[type="date"], input[type="text"] {
+      width: 100%; padding: 12px; font-size: 16px; border: 1px solid var(--border);
+      border-radius: 10px; background: #fafafa; outline: none;
+    }
+    .add-row { display: flex; gap: 8px; margin-top: 10px; }
+    button {
+      background: var(--primary); color: white; border: none; border-radius: 10px;
+      padding: 0 18px; font-size: 16px; font-weight: 600; cursor: pointer;
+    }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    li:last-child { border-bottom: none; }
+    .task-left { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; }
+    .task-left input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); }
+    .done { text-decoration: line-through; color: var(--muted); }
+    .delete-btn { background: none; color: #ff3b30; font-size: 18px; padding: 4px 8px; }
+    .empty { color: var(--muted); text-align: center; padding: 20px 0; font-size: 15px; }
+  </style>
+</head>
+<body>
+
+  <h1>My Planner</h1>
+
+  <!-- Date Picker Card -->
+  <div class="card">
+    <label for="datePicker">Select Date</label>
+    <input type="date" id="datePicker" />
+  </div>
+
+  <!-- Add Task Card -->
+  <div class="card">
+    <label for="taskInput">New Task for Selected Day</label>
+    <div class="add-row">
+      <input type="text" id="taskInput" placeholder="e.g., Buy groceries, Call dentist..." />
+      <button id="addBtn">Add</button>
+    </div>
+  </div>
+
+  <!-- Tasks List Card -->
+  <div class="card">
+    <label id="listHeading">Tasks</label>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const datePicker = document.getElementById("datePicker");
+    const taskInput = document.getElementById("taskInput");
+    const addBtn = document.getElementById("addBtn");
+    const taskList = document.getElementById("taskList");
+    const listHeading = document.getElementById("listHeading");
+
+    // Set default date to today
+    const today = new Date().toISOString().split("T")[0];
+    datePicker.value = today;
+
+    // Load saved tasks from phone/browser storage
+    let tasksByDate = JSON.parse(localStorage.getItem("myPlannerTasks") || "{}");
+
+    function saveTasks() {
+      localStorage.setItem("myPlannerTasks", JSON.stringify(tasksByDate));
+    }
+
+    function renderTasks() {
+      const selectedDate = datePicker.value;
+      listHeading.textContent = `Tasks for ${selectedDate}`;
+      const tasks = tasksByDate[selectedDate] || [];
+      taskList.innerHTML = "";
+
+      if (tasks.length === 0) {
+        taskList.innerHTML = `<div class="empty">No tasks scheduled for this day.</div>`;
+        return;
+      }
+
+      tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+
+        const left = document.createElement("div");
+        left.className = "task-left";
+        left.onclick = () => toggleTask(index);
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.done;
+
+        const span = document.createElement("span");
+        span.textContent = task.text;
+        if (task.done) span.className = "done";
+
+        left.appendChild(checkbox);
+        left.appendChild(span);
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "delete-btn";
+        delBtn.textContent = "✕";
+        delBtn.onclick = () => deleteTask(index);
+
+        li.appendChild(left);
+        li.appendChild(delBtn);
+        taskList.appendChild(li);
+      });
+    }
+
+    function addTask() {
+      const text = taskInput.value.trim();
+      if (!text) return;
+      const date = datePicker.value;
+      if (!tasksByDate[date]) tasksByDate[date] = [];
+      tasksByDate[date].push({ text, done: false });
+      taskInput.value = "";
+      saveTasks();
+      renderTasks();
+    }
+
+    function toggleTask(index) {
+      const date = datePicker.value;
+      tasksByDate[date][index].done = !tasksByDate[date][index].done;
+      saveTasks();
+      renderTasks();
+    }
+
+    function deleteTask(index) {
+      const date = datePicker.value;
+      tasksByDate[date].splice(index, 1);
+      saveTasks();
+      renderTasks();
+    }
+
+    addBtn.addEventListener("click", addTask);
+    taskInput.addEventListener("keypress", (e) => { if (e.key === "Enter") addTask(); });
+    datePicker.addEventListener("change", renderTasks);
+
+    renderTasks();
+  </script>
+</body>
+</html>
