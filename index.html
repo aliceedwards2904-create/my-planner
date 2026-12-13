@@ -126,6 +126,38 @@
     .badge-purple { background: #ede9fe; color: #5b21b6; }
     .badge-blue { background: #dbeafe; color: #1e40af; }
 
+    /* Stat Grid for Dashboard */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      border-radius: 16px;
+      padding: 14px;
+      background: #fafafa;
+      border: 1.5px solid #f1f5f9;
+    }
+
+    .stat-box.coral { background: #fff1f2; border-color: #fecdd3; }
+    .stat-box.mint { background: #ecfdf5; border-color: #a7f3d0; }
+    .stat-box.sky { background: #eff6ff; border-color: #bfdbfe; }
+    .stat-box.amber { background: #fffbeb; border-color: #fde68a; }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
     /* Calendar */
     .cal-nav {
       display: flex;
@@ -359,6 +391,7 @@
     .btn-secondary { background: var(--secondary); }
     .btn-purple { background: var(--purple); }
     .btn-blue { background: var(--blue); }
+    .btn-green { background: var(--green); }
     .btn-outline {
       background: white;
       color: var(--text);
@@ -397,7 +430,7 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 6px 20px;
+      padding: 8px 4px 20px;
       z-index: 50;
     }
 
@@ -408,15 +441,15 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
-      padding: 4px 10px;
+      padding: 4px 8px;
       border-radius: 12px;
     }
 
-    .nav-btn .nav-icon { font-size: 20px; }
+    .nav-btn .nav-icon { font-size: 19px; }
     .nav-btn.active { color: var(--primary); background: #fff1f2; }
 
     /* Toast */
@@ -560,7 +593,50 @@
       </div>
     </div>
 
-    <!-- TAB 3: REWARDS SHOP -->
+    <!-- TAB 3: PROGRESS DASHBOARD -->
+    <div id="tab-dashboard" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📊 Progress Summary</h2>
+          <button class="btn btn-green" id="dashExportCsvBtn" style="padding:6px 12px; font-size:12px;">📥 Export CSV</button>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box coral">
+            <div class="stat-num" id="statStreak">0 🔥</div>
+            <div class="stat-label">All-Clear Streak</div>
+          </div>
+          <div class="stat-box mint">
+            <div class="stat-num" id="statAllClearDays">0</div>
+            <div class="stat-label">100% Complete Days</div>
+          </div>
+          <div class="stat-box sky">
+            <div class="stat-num" id="statBikeTotal">0m</div>
+            <div class="stat-label">Total Bike Minutes</div>
+          </div>
+          <div class="stat-box amber">
+            <div class="stat-num" id="statTasksTotal">0</div>
+            <div class="stat-label">Total Tasks Ticked</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🗓️ Last 7 Days Snapshot</h2>
+        </div>
+        <div class="small-note" id="last7SummaryText">Loading weekly summary...</div>
+        <div id="habitBreakdownList" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📝 Daily Completion Log</h2>
+        </div>
+        <div id="dailyLogList" class="small-note">No daily activity logged yet.</div>
+      </div>
+    </div>
+
+    <!-- TAB 4: REWARDS SHOP -->
     <div id="tab-rewards" class="section">
       <div class="card">
         <div class="card-header">
@@ -586,7 +662,7 @@
       </div>
     </div>
 
-    <!-- TAB 4: CUSTOMISE & BACKUP -->
+    <!-- TAB 5: CUSTOMISE & EXPORT -->
     <div id="tab-custom" class="section">
       <div class="card">
         <div class="card-header">
@@ -620,9 +696,13 @@
 
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">💾 Offline Backup & Restore</h2>
+          <h2 class="card-title">📤 Export & Offline Backup</h2>
         </div>
-        <p class="small-note" style="margin-top:0;">Everything saves automatically on your iPhone. Export a backup copy anytime for peace of mind.</p>
+        <p class="small-note" style="margin-top:0;">Export a spreadsheet (.csv) of your daily completions & bike logs, or save a full backup (.json) to your iPhone Files.</p>
+        <div class="input-row">
+          <button class="btn btn-green" id="exportCsvBtn" style="flex:1;">📥 Export CSV</button>
+          <button class="btn btn-blue" id="exportJsonFileBtn" style="flex:1;">💾 Backup File</button>
+        </div>
         <div class="input-row">
           <button class="btn btn-outline" id="exportBackupBtn" style="flex:1;">Copy Backup Code</button>
           <button class="btn btn-outline" id="importBackupBtn" style="flex:1;">Restore Backup</button>
@@ -640,7 +720,11 @@
     </button>
     <button class="nav-btn" data-tab="tab-quests">
       <span class="nav-icon">🚴</span>
-      <span>Quests & Bike</span>
+      <span>Quests</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-dashboard">
+      <span class="nav-icon">📊</span>
+      <span>Dashboard</span>
     </button>
     <button class="nav-btn" data-tab="tab-rewards">
       <span class="nav-icon">🎁</span>
@@ -663,6 +747,15 @@
       return `${y}-${m}-${d}`;
     }
 
+    function formatDateOffset(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
     const defaultData = {
       points: 40,
       allClearBonus: 25,
@@ -674,8 +767,8 @@
         { id: "t4", title: "Quality time / check-in with partner", pts: 15 },
         { id: "t5", title: "Self-care / movement", pts: 15 }
       ],
-      days: {}, // { "YYYY-MM-DD": { completedIds: [], extraTasks: [{id, title, pts, done}], bonusClaimed: false, customColor: "" } }
-      bikeLogs: [], // [{ id, date, mins }]
+      days: {},
+      bikeLogs: [],
       missions: [
         { id: "m1", title: "Plan & prep meals for the week", current: 1, target: 4, pts: 120 },
         { id: "m2", title: "Declutter & refresh living spaces", current: 0, target: 3, pts: 100 }
@@ -758,8 +851,8 @@
       label.textContent = `${monthNames[viewMonth]} ${viewYear}`;
       grid.innerHTML = "";
 
-      const firstDay = new Date(viewYear, viewMonth, 1).getDay(); // 0 Sun .. 6 Sat
-      const startOffset = (firstDay + 6) % 7; // Monday first
+      const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+      const startOffset = (firstDay + 6) % 7;
       const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
       const todayStr = getTodayStr();
 
@@ -938,7 +1031,6 @@
         }
       }
 
-      // Check All-Clear Bonus
       const totalTasks = state.dailyTemplates.length + rec.extraTasks.length;
       const doneTemplates = rec.completedIds.filter(id => state.dailyTemplates.some(t => t.id === id)).length;
       const doneExtras = rec.extraTasks.filter(t => t.done).length;
@@ -1013,7 +1105,6 @@
         bikeList.appendChild(div);
       });
 
-      // Missions
       const mList = document.getElementById("missionsList");
       mList.innerHTML = "";
       state.missions.forEach((m, idx) => {
@@ -1041,7 +1132,6 @@
         mList.appendChild(card);
       });
 
-      // Side Quests
       const sqList = document.getElementById("sideQuestsList");
       sqList.innerHTML = "";
       state.sideQuests.forEach((sq, idx) => {
@@ -1134,6 +1224,129 @@
       saveState();
       renderQuests();
     };
+
+    // Dashboard Rendering
+    function renderDashboard() {
+      const allDates = new Set([
+        ...Object.keys(state.days),
+        ...state.bikeLogs.map(b => b.date)
+      ]);
+      const sortedDates = Array.from(allDates).sort().reverse();
+
+      let allClearCount = 0;
+      let totalTasksDone = 0;
+
+      sortedDates.forEach(dateStr => {
+        const rec = state.days[dateStr];
+        if (!rec) return;
+        const doneTemplates = rec.completedIds.filter(id => state.dailyTemplates.some(t => t.id === id)).length;
+        const doneExtras = rec.extraTasks.filter(t => t.done).length;
+        const totalForDay = state.dailyTemplates.length + rec.extraTasks.length;
+        totalTasksDone += (doneTemplates + doneExtras);
+        if (totalForDay > 0 && (doneTemplates + doneExtras === totalForDay)) {
+          allClearCount++;
+        }
+      });
+
+      // Calculate current streak (starting today or yesterday)
+      let streak = 0;
+      let checkOffset = 0;
+      const isDayAllClear = (dateStr) => {
+        const rec = state.days[dateStr];
+        if (!rec) return false;
+        const doneT = rec.completedIds.filter(id => state.dailyTemplates.some(t => t.id === id)).length;
+        const doneE = rec.extraTasks.filter(t => t.done).length;
+        const tot = state.dailyTemplates.length + rec.extraTasks.length;
+        return tot > 0 && (doneT + doneE === tot);
+      };
+
+      if (!isDayAllClear(formatDateOffset(0)) && isDayAllClear(formatDateOffset(1))) {
+        checkOffset = 1;
+      }
+      while (isDayAllClear(formatDateOffset(checkOffset))) {
+        streak++;
+        checkOffset++;
+      }
+
+      const totalBikeMins = state.bikeLogs.reduce((sum, b) => sum + Number(b.mins), 0);
+
+      document.getElementById("statStreak").textContent = `${streak} 🔥`;
+      document.getElementById("statAllClearDays").textContent = allClearCount;
+      document.getElementById("statBikeTotal").textContent = `${totalBikeMins}m`;
+      document.getElementById("statTasksTotal").textContent = totalTasksDone;
+
+      // Last 7 days snapshot
+      let weekTasks = 0;
+      let weekBike = 0;
+      let weekAllClear = 0;
+      for (let i = 0; i < 7; i++) {
+        const dStr = formatDateOffset(i);
+        const rec = state.days[dStr];
+        if (rec) {
+          const dT = rec.completedIds.filter(id => state.dailyTemplates.some(t => t.id === id)).length;
+          const dE = rec.extraTasks.filter(t => t.done).length;
+          weekTasks += (dT + dE);
+          if (isDayAllClear(dStr)) weekAllClear++;
+        }
+        weekBike += state.bikeLogs.filter(b => b.date === dStr).reduce((s, b) => s + Number(b.mins), 0);
+      }
+
+      document.getElementById("last7SummaryText").textContent =
+        `In the last 7 days you completed ${weekTasks} tasks, hit ${weekAllClear} All-Clear day(s), and cycled ${weekBike} minutes.`;
+
+      // Habit consistency (last 30 days)
+      const habitList = document.getElementById("habitBreakdownList");
+      habitList.innerHTML = "";
+      state.dailyTemplates.forEach(t => {
+        let hits = 0;
+        for (let i = 0; i < 30; i++) {
+          const rec = state.days[formatDateOffset(i)];
+          if (rec && rec.completedIds.includes(t.id)) hits++;
+        }
+        const pct = Math.round((hits / 30) * 100);
+        const item = document.createElement("div");
+        item.style.marginBottom = "10px";
+        item.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+            <span>${t.title}</span>
+            <span class="small-note">${hits}/30 days (${pct}%)</span>
+          </div>
+          <div class="progress-wrap" style="height:8px;">
+            <div class="progress-fill" style="width:${pct}%"></div>
+          </div>
+        `;
+        habitList.appendChild(item);
+      });
+
+      // Daily Activity Log
+      const logDiv = document.getElementById("dailyLogList");
+      if (sortedDates.length === 0) {
+        logDiv.textContent = "No daily activity logged yet. Check off a task or log a bike ride to start!";
+      } else {
+        logDiv.innerHTML = "";
+        sortedDates.slice(0, 14).forEach(dateStr => {
+          const rec = state.days[dateStr];
+          const doneT = rec ? rec.completedIds.filter(id => state.dailyTemplates.some(t => t.id === id)).length : 0;
+          const doneE = rec ? rec.extraTasks.filter(t => t.done).length : 0;
+          const totalForDay = state.dailyTemplates.length + (rec ? rec.extraTasks.length : 0);
+          const dayBike = state.bikeLogs.filter(b => b.date === dateStr).reduce((s, b) => s + Number(b.mins), 0);
+          const allClear = totalForDay > 0 && (doneT + doneE === totalForDay);
+
+          if ((doneT + doneE) === 0 && dayBike === 0) return;
+
+          const row = document.createElement("div");
+          row.className = "task-item" + (allClear ? " checked" : "");
+          row.innerHTML = `
+            <div>
+              <div class="task-title">${allClear ? "🌟 " : ""}${dateStr}</div>
+              <div class="task-meta">${doneT + doneE}/${totalForDay} tasks • ${dayBike} bike mins</div>
+            </div>
+            <span class="badge ${allClear ? "badge-green" : ""}">${allClear ? "All-Clear" : "Logged"}</span>
+          `;
+          logDiv.appendChild(row);
+        });
+      }
+    }
 
     // Rewards Shop
     function renderRewards() {
@@ -1244,6 +1457,102 @@
       renderAll();
     };
 
+    // CSV & JSON File Export (iOS Share Sheet + Desktop Download)
+    function csvEscape(val) {
+      const str = String(val ?? "");
+      if (str.includes(",") || str.includes('"') || str.includes("\n")) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    }
+
+    function buildCsvContent() {
+      const allDates = Array.from(new Set([
+        ...Object.keys(state.days),
+        ...state.bikeLogs.map(b => b.date)
+      ])).sort();
+
+      const rows = [
+        ["Date", "Status", "Completed Tasks", "Total Daily Tasks", "All-Clear Bonus", "Bike Minutes", "Completed Task Details"]
+      ];
+
+      allDates.forEach(dateStr => {
+        const rec = state.days[dateStr];
+        const completedTitles = [];
+        let doneCount = 0;
+
+        if (rec) {
+          state.dailyTemplates.forEach(t => {
+            if (rec.completedIds.includes(t.id)) {
+              doneCount++;
+              completedTitles.push(t.title);
+            }
+          });
+          rec.extraTasks.forEach(t => {
+            if (t.done) {
+              doneCount++;
+              completedTitles.push(t.title);
+            }
+          });
+        }
+
+        const totalTasks = state.dailyTemplates.length + (rec ? rec.extraTasks.length : 0);
+        const dayBike = state.bikeLogs.filter(b => b.date === dateStr).reduce((s, b) => s + Number(b.mins), 0);
+        const isAllClear = totalTasks > 0 && doneCount === totalTasks;
+        const status = isAllClear ? "All-Clear" : (doneCount > 0 || dayBike > 0 ? "Partial" : "Empty");
+
+        rows.push([
+          dateStr,
+          status,
+          doneCount,
+          totalTasks,
+          rec && rec.bonusClaimed ? "Yes" : "No",
+          dayBike,
+          completedTitles.join(" | ")
+        ].map(csvEscape).join(","));
+      });
+
+      return rows.join("\n");
+    }
+
+    async function exportFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const file = new File([blob], filename, { type: mimeType });
+
+      // Prefer iOS native Share Sheet ("Save to Files") when available
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: filename });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      // Desktop / standard browser fallback
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`📥 Exported ${filename}`);
+    }
+
+    function triggerCsvExport() {
+      const csv = buildCsvContent();
+      exportFile(`quest-planner-${getTodayStr()}.csv`, csv, "text/csv;charset=utf-8");
+    }
+
+    document.getElementById("exportCsvBtn").onclick = triggerCsvExport;
+    document.getElementById("dashExportCsvBtn").onclick = triggerCsvExport;
+
+    document.getElementById("exportJsonFileBtn").onclick = () => {
+      exportFile(`quest-planner-backup-${getTodayStr()}.json`, JSON.stringify(state, null, 2), "application/json");
+    };
+
     document.getElementById("exportBackupBtn").onclick = async () => {
       const backupStr = JSON.stringify(state);
       try {
@@ -1277,6 +1586,7 @@
       renderCalendar();
       renderToday();
       renderQuests();
+      renderDashboard();
       renderRewards();
       renderCustomise();
     }
