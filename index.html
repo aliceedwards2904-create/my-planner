@@ -44,34 +44,50 @@
       line-height: 1.35;
     }
 
-    /* Toast */
+    /* Toast with optional Undo button */
     .toast {
       position: fixed;
       top: calc(14px + env(safe-area-inset-top));
       left: 50%;
-      transform: translate(-50%, -24px);
+      transform: translate(-50%, -28px);
       background: linear-gradient(180deg, #4b311b 0%, #2c1b0e 100%);
       color: var(--gold-bright);
       border: 2px solid var(--gold);
       border-radius: 8px;
-      padding: 8px 16px;
+      padding: 8px 14px;
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
       z-index: 999;
-      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 92vw;
     }
 
     .toast.show {
       opacity: 1;
       transform: translate(-50%, 0);
+      pointer-events: auto;
     }
 
-    /* Top Banner (matches mockup header strip) */
+    .toast-undo {
+      background: var(--gold-bright);
+      color: var(--oak-dark);
+      border: none;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Top Banner */
     .topbar {
       background: linear-gradient(180deg, #5d3e22 0%, #3d2714 100%);
       border-bottom: 3px solid var(--gold);
@@ -107,7 +123,7 @@
       text-shadow: 0 2px 3px rgba(0, 0, 0, 0.65);
     }
 
-    /* Stats Ribbon directly under banner */
+    /* Stats Ribbon */
     .guild-ribbon {
       max-width: 540px;
       margin: 8px auto 0;
@@ -122,3 +138,2250 @@
     }
 
     .ribbon-stat {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .ribbon-divider {
+      width: 1px;
+      height: 15px;
+      background: #cbb282;
+    }
+
+    .ico-inline {
+      width: 15px;
+      height: 15px;
+      display: inline-block;
+      vertical-align: -2px;
+      flex-shrink: 0;
+    }
+
+    /* Main Scroll Frame */
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 10px 10px 14px;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--vellum-bg);
+      border: 2px solid var(--oak-light);
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow:
+        inset 0 0 0 2px var(--gold-bright),
+        0 3px 8px rgba(44, 27, 14, 0.14);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--line-gold);
+    }
+
+    .card-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .small-note {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Badges & Tags */
+    .badge {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--vellum-grid);
+      color: var(--oak-mid);
+      border: 1px solid var(--line-gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .badge-blue { background: #e6eff5; color: #2b4c63; border-color: #9ab8cc; }
+    .badge-purple { background: #efe8f4; color: #4f3563; border-color: #b7a2c7; }
+    .badge-green { background: #e4efe5; color: #2d5932; border-color: #95ba99; }
+    .badge-amber { background: #f8ecd0; color: #7a520e; border-color: #d6b162; }
+
+    .mini-tag {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--vellum-grid);
+      border: 1px solid #d5be92;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      white-space: nowrap;
+    }
+
+    .pts-tag {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Calendar Ledger */
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 9px;
+    }
+
+    .cal-flourish { color: var(--oak-light); font-size: 0.9rem; user-select: none; }
+
+    .cal-month {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .icon-btn {
+      background: var(--vellum-card);
+      border: 1.5px solid var(--line-gold);
+      color: var(--oak-mid);
+      border-radius: 4px;
+      width: 28px;
+      height: 26px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-top: 1.5px solid var(--line-gold);
+      border-left: 1.5px solid var(--line-gold);
+      border-right: 1.5px solid var(--line-gold);
+      background: var(--vellum-card);
+      text-align: center;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cal-weekdays > div {
+      padding: 6px 2px;
+      border-right: 1px solid #d9c59d;
+    }
+
+    .cal-weekdays > div:last-child { border-right: none; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border: 1.5px solid var(--line-gold);
+      background: var(--vellum-grid);
+    }
+
+    .cal-day {
+      aspect-ratio: 1.08;
+      background: var(--vellum-card);
+      border-right: 1px solid #d9c59d;
+      border-bottom: 1px solid #d9c59d;
+      padding: 3px 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .cal-day:nth-child(7n) { border-right: none; }
+    .cal-day.empty { background: var(--vellum-grid); cursor: default; }
+    .cal-day.complete { background: var(--full-green); color: #f9f5ea; }
+    .cal-day.partial { background: var(--partial-amber); color: #2f1d0b; font-weight: 700; }
+
+    .cal-day.selected {
+      outline: 2.5px solid var(--gold);
+      outline-offset: -3px;
+      box-shadow: inset 0 0 0 1px var(--oak-mid);
+      z-index: 2;
+    }
+
+    .cal-day-top { display: flex; align-items: center; justify-content: space-between; width: 100%; line-height: 1; }
+    .cal-star { font-size: 0.68rem; color: var(--gold-bright); }
+    .cal-dots { display: flex; align-items: center; justify-content: center; gap: 2px; width: 100%; line-height: 1; }
+    .cal-steed-ico { width: 13px; height: 13px; }
+    .dot-plan::after { content: '📜'; font-size: 0.65rem; }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 9px;
+      font-size: 0.74rem;
+      color: var(--ink);
+    }
+
+    .legend-chip { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-box { width: 13px; height: 13px; border-radius: 2px; border: 1px solid rgba(56, 37, 22, 0.35); display: inline-block; }
+
+    /* Upcoming 7-Day Lookahead Strip */
+    .lookahead-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--line-gold);
+    }
+
+    .lookahead-pill {
+      background: var(--vellum-card);
+      border: 1.5px solid #d5be92;
+      border-radius: 5px;
+      padding: 5px 2px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.68rem;
+      color: var(--ink);
+    }
+
+    .lookahead-pill.active {
+      border-color: var(--gold);
+      background: #fff8e6;
+      box-shadow: 0 0 0 1px var(--oak-mid);
+    }
+
+    .lookahead-day { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 0.62rem; color: var(--ink-muted); }
+    .lookahead-num { font-weight: 700; font-size: 0.78rem; }
+    .lookahead-icons { font-size: 0.62rem; min-height: 11px; line-height: 1; }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: #e5d4b3;
+      border: 1px solid var(--line-gold);
+      border-radius: 4px;
+      height: 10px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+
+    .progress-fill { background: linear-gradient(90deg, #b88a28 0%, #dfb856 100%); height: 100%; transition: width 0.3s ease; }
+    .progress-fill-blue { background: linear-gradient(90deg, #4b7c9c 0%, #74a6c4 100%); }
+
+    /* Task Rows */
+    .task-item {
+      background: var(--vellum-card);
+      border: 1.5px solid #d5be92;
+      border-radius: 5px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .task-item.checked { background: #f3e8d1; }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex: 1;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .check-box {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+      border-radius: 3px;
+      border: 1.8px solid #9d8259;
+      background: #fffdf8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fffdf8;
+    }
+
+    .task-item.checked .check-box { background: var(--rust-check); border-color: var(--rust-check); }
+    .task-title { font-size: 0.9rem; font-weight: 600; color: var(--ink); word-break: break-word; }
+    .task-item.checked .task-title { color: #5c4630; }
+    .task-meta { font-size: 0.72rem; color: var(--ink-muted); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+
+    .template-edit-row { display: flex; flex-direction: column; gap: 7px; width: 100%; }
+    .template-edit-inputs { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .template-edit-actions { display: flex; gap: 6px; justify-content: flex-end; }
+
+    /* Bounty Board Filter Chips & Spotlight */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+
+    .filter-chip {
+      background: var(--vellum-card);
+      border: 1.5px solid #cbb282;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: linear-gradient(180deg, #9a6f20 0%, #6f4d12 100%);
+      border-color: var(--gold);
+      color: #fbf2dc;
+    }
+
+    .bounty-spotlight {
+      background: linear-gradient(180deg, #fffaf0 0%, #f5e6c4 100%);
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      padding: 11px;
+      margin: 9px 0;
+      box-shadow: 0 3px 10px rgba(78, 50, 26, 0.14);
+    }
+
+    .bounty-spotlight.rolling {
+      animation: dicePulse 0.25s ease 2;
+    }
+
+    @keyframes dicePulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(0.98); }
+      100% { transform: scale(1); }
+    }
+
+    /* Inputs & Buttons */
+    .input-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      flex: 1;
+      min-width: 0;
+      background: #fffdf8;
+      border: 1.5px solid #c5aa76;
+      border-radius: 4px;
+      padding: 8px 9px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 16px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .btn {
+      background: linear-gradient(180deg, #9a6f20 0%, #6f4d12 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 5px;
+      color: #fbf2dc;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 8px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .btn-blue { background: linear-gradient(180deg, #477594 0%, #2f546d 100%); border-color: #9ec0d6; }
+    .btn-purple { background: linear-gradient(180deg, #6e4d85 0%, #4e3461 100%); border-color: #c5b0d4; }
+    .btn-green { background: linear-gradient(180deg, #4c7a50 0%, #335736 100%); border-color: #9bc29f; }
+    .btn-secondary { background: linear-gradient(180deg, #75502e 0%, #52361d 100%); border-color: #c7a575; }
+    .btn-outline { background: var(--vellum-card); color: var(--ink); border-color: var(--line-gold); }
+    .btn-danger { background: linear-gradient(180deg, #9e4335 0%, #752c22 100%); border-color: #d49085; padding: 5px 8px; font-size: 0.7rem; }
+
+    /* Dashboard & Rank */
+    .rank-banner {
+      background: linear-gradient(90deg, #f3e4c2 0%, #fffaf0 50%, #f3e4c2 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 5px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rank-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--oak-mid);
+    }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+    .stat-box {
+      background: var(--vellum-card);
+      border: 1.5px solid var(--line-gold);
+      border-radius: 5px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-box.coral { border-bottom: 3px solid var(--rust-check); }
+    .stat-box.mint { border-bottom: 3px solid var(--full-green); }
+    .stat-box.sky { border-bottom: 3px solid #477594; }
+    .stat-box.amber { border-bottom: 3px solid var(--partial-amber); }
+
+    .stat-num { font-family: 'Cinzel', Georgia, serif; font-size: 1.25rem; font-weight: 800; color: var(--ink); }
+    .stat-label { font-size: 0.74rem; color: var(--ink-muted); margin-top: 2px; }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .cat-pill {
+      background: var(--vellum-card);
+      border: 1px solid #d5be92;
+      border-radius: 5px;
+      padding: 6px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+
+    /* Rewards Shop */
+    .reward-card {
+      background: var(--vellum-card);
+      border: 1.5px solid var(--line-gold);
+      border-radius: 5px;
+      padding: 10px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reward-title { font-weight: 700; font-size: 0.9rem; }
+    .reward-sub { font-family: 'Cinzel', Georgia, serif; font-size: 0.72rem; color: var(--gold-deep); display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; flex-wrap: wrap; }
+
+    /* 5-Tab Guild Bottom Dock */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(180deg, #56381e 0%, #321f10 100%);
+      border-top: 2.5px solid var(--gold);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      min-height: calc(60px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      z-index: 200;
+      box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: #d8c39e;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .nav-icon svg { width: 22px; height: 22px; fill: currentColor; }
+    .nav-btn.active { color: var(--gold-bright); background: rgba(236, 208, 132, 0.14); }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast">
+    <span id="toastText">✨ +10 Gold!</span>
+    <button id="toastUndoBtn" class="toast-undo" style="display:none;">Undo</button>
+  </div>
+
+  <!-- Reusable SVG Definitions -->
+  <svg id="svg-defs" style="display:none;" aria-hidden="true">
+    <defs>
+      <g id="icon-gold-pouch">
+        <path d="M9.5 4.2L8.2 2.4h7.6l-1.3 1.8c2.9 1.6 5.5 4.7 5.5 9.6 0 4.6-3.4 7.7-8 7.7s-8-3.1-8-7.7c0-4.9 2.6-8 5.5-9.6z" fill="#c48d22" stroke="#4f3319" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M8.7 5.2h6.6" stroke="#f6e7c4" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="12" cy="13.5" r="3.4" fill="#f3d473" stroke="#785327" stroke-width="1.1"/>
+        <path d="M12 11.7v3.6M10.9 13.5h2.2" stroke="#785327" stroke-width="1.1" stroke-linecap="round"/>
+      </g>
+      <g id="icon-medieval-steed">
+        <path d="M12 3.2c-4.7 0-8.2 3.7-8.2 8.7 0 4.5 2.4 8.2 4.3 8.9 1.1.4 1.8-.5 1.5-1.7-.4-1.5-.8-2.9-.8-4.5 0-2.5 1.4-4.2 3.2-4.2s3.2 1.7 3.2 4.2c0 1.6-.4 3-.8 4.5-.3 1.2.4 2.1 1.5 1.7 1.9-.7 4.3-4.4 4.3-8.9 0-5-3.5-8.7-8.2-8.7z" fill="#8f632b" stroke="#462d16" stroke-width="1.4" stroke-linejoin="round"/>
+        <circle cx="8.6" cy="17.8" r="1" fill="#f6e7c4"/>
+        <circle cx="15.4" cy="17.8" r="1" fill="#f6e7c4"/>
+        <circle cx="7.4" cy="13.4" r="0.9" fill="#f6e7c4"/>
+        <circle cx="16.6" cy="13.4" r="0.9" fill="#f6e7c4"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Header & Stats Strip -->
+  <header class="topbar">
+    <div class="topbar-crest-row">
+      <svg class="crest-shield" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#7c542e" stroke="#ecd084" stroke-width="1.7"/>
+        <path d="M12 5.4L13.5 8.7L17 9.1L14.3 11.5L15.1 15L12 13.2L8.9 15L9.7 11.5L7 9.1L10.5 8.7L12 5.4Z" fill="#ecd084"/>
+      </svg>
+      <h1 class="app-title">QUEST PLANNER</h1>
+    </div>
+
+    <div class="guild-ribbon">
+      <div class="ribbon-stat">
+        <svg class="ico-inline" viewBox="0 0 24 24"><use href="#icon-gold-pouch"></use></svg>
+        <span id="pointsDisplay">0</span> GOLD
+      </div>
+      <div class="ribbon-divider"></div>
+      <div class="ribbon-stat">🔥 <span id="headerStreakDisplay">0</span>-Day Streak</div>
+      <div class="ribbon-divider"></div>
+      <div class="ribbon-stat">⭐ <span id="headerAllClearDisplay">0</span> All-Clear</div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- TAB 1: TODAY -->
+    <div id="tab-today" class="section active">
+      <div class="card">
+        <div class="cal-nav">
+          <button class="icon-btn" id="prevMonthBtn" aria-label="Previous Month">◀</button>
+          <span class="cal-flourish">❧</span>
+          <div class="cal-month" id="calMonthLabel">Month Year</div>
+          <span class="cal-flourish">❧</span>
+          <button class="icon-btn" id="nextMonthBtn" aria-label="Next Month">▶</button>
+        </div>
+        <div class="cal-weekdays">
+          <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+
+        <div class="cal-legend">
+          <span class="legend-chip"><span class="legend-box" style="background:#4f7e52;"></span> 100% (Star)</span>
+          <span class="legend-chip"><span class="legend-box" style="background:#dda038;"></span> Partial</span>
+          <span class="legend-chip">
+            <svg class="cal-steed-ico" viewBox="0 0 24 24"><use href="#icon-medieval-steed"></use></svg>
+            Ride
+          </span>
+          <span class="legend-chip">📜 Planned</span>
+        </div>
+
+        <!-- Upcoming 7-Day Lookahead Strip -->
+        <div class="small-note" style="margin-top:9px; font-weight:700;">Next 7 Days Lookahead</div>
+        <div class="lookahead-strip" id="lookaheadStrip"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <h2 class="card-title" id="selectedDateHeading">DAILY QUESTS • TODAY</h2>
+            <button class="btn btn-outline" id="jumpTodayBtn" style="display:none; padding:3px 8px; font-size:0.68rem;">↩ Today</button>
+          </div>
+          <span class="badge" id="allClearBadge">All-Clear Bonus: +25g</span>
+        </div>
+
+        <div id="dailyTaskList"></div>
+
+        <div class="input-row">
+          <input type="text" id="extraTaskInput" placeholder="Add quest for selected day..." />
+          <input type="number" id="extraTaskPts" value="15" min="1" max="500" style="max-width:70px;" />
+        </div>
+        <div class="input-row">
+          <select id="extraTaskCat" style="flex:1;">
+            <option value="Home">🏡 Home</option>
+            <option value="Dog">🐾 Dog</option>
+            <option value="Partner">💛 Partner</option>
+            <option value="Self">🌿 Self</option>
+            <option value="Admin">📋 Admin</option>
+          </select>
+          <button class="btn" id="addExtraTaskBtn">+ Add Quest</button>
+        </div>
+
+        <div style="margin-top: 10px;">
+          <div class="progress-wrap">
+            <div class="progress-fill" id="dailyProgressBar" style="width: 0%;"></div>
+          </div>
+          <div class="small-note" id="dailyProgressText">0 of 0 quests complete (0%)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: QUESTS -->
+    <div id="tab-quests" class="section">
+      <!-- Guild Bounty Board / Filtered Dice Pool -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎲 BOUNTY BOARD • TASK POOL</h2>
+          <span class="badge badge-amber" id="poolCountBadge">0 in pool</span>
+        </div>
+        <p class="small-note" style="margin-top:0;">Dump random tasks here, filter by time or vibe, and roll the dice when you don't know where to start.</p>
+
+        <div class="filter-row" id="poolFilterRow" style="margin-top:8px;">
+          <button class="filter-chip active" data-filter="any">All</button>
+          <button class="filter-chip" data-filter="10m">≤ 10m</button>
+          <button class="filter-chip" data-filter="Dog">🐾 Dog</button>
+          <button class="filter-chip" data-filter="Home">🏡 Home</button>
+          <button class="filter-chip" data-filter="Partner">💛 Partner</button>
+          <button class="filter-chip" data-filter="Self">🌿 Self</button>
+          <button class="filter-chip" data-filter="Admin">📋 Admin</button>
+        </div>
+
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button class="btn" id="rollBountyBtn" style="flex:1;">🎲 Roll a Bounty</button>
+          <label class="filter-chip" style="display:inline-flex; align-items:center; gap:5px; padding:7px 10px;">
+            <input type="checkbox" id="doubleBountyToggle" />
+            <span>2× Gold Roll</span>
+          </label>
+        </div>
+
+        <div id="bountySpotlight"></div>
+
+        <div class="input-row">
+          <input type="text" id="poolTaskTitle" placeholder="Brain-dump a task (e.g. Clean microwave)" />
+          <input type="number" id="poolTaskPts" value="20" min="5" max="500" style="max-width:72px;" title="Gold reward" />
+        </div>
+        <div class="input-row">
+          <select id="poolTaskSize" style="flex:1;">
+            <option value="5m">⏱ 5 min</option>
+            <option value="10m" selected>⏱ 10 min</option>
+            <option value="15m">⏱ 15 min</option>
+            <option value="30m+">⏱ 30m+</option>
+          </select>
+          <select id="poolTaskCat" style="flex:1;">
+            <option value="Home">🏡 Home</option>
+            <option value="Dog">🐾 Dog</option>
+            <option value="Partner">💛 Partner</option>
+            <option value="Self">🌿 Self</option>
+            <option value="Admin">📋 Admin</option>
+          </select>
+          <button class="btn btn-secondary" id="addPoolTaskBtn">+ Dump</button>
+        </div>
+
+        <div id="poolTaskList" style="margin-top:10px;"></div>
+      </div>
+
+      <!-- Guild Missions -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏰 GUILD MISSIONS</h2>
+          <span class="badge badge-purple">Multi-Step</span>
+        </div>
+        <div id="missionsList"></div>
+        <div class="input-row">
+          <input type="text" id="newMissionTitle" placeholder="New mission (e.g. Meal prep 4 weeks)" />
+          <input type="number" id="newMissionSteps" value="4" min="1" max="100" style="max-width:68px;" title="Total steps" />
+          <input type="number" id="newMissionPts" value="100" min="5" max="2000" style="max-width:74px;" title="Reward gold" />
+          <button class="btn btn-purple" id="addMissionBtn">+ Add</button>
+        </div>
+      </div>
+
+      <!-- Steed Training / Bike (below Guild Missions) -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg class="ico-inline" viewBox="0 0 24 24"><use href="#icon-medieval-steed"></use></svg>
+            STEED TRAINING • BIKE
+          </h2>
+          <span class="badge badge-blue" id="bikeTotalBadge">0 / 500 mins</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-fill progress-fill-blue" id="bikeProgressBar" style="width: 0%;"></div>
+        </div>
+        <div class="small-note" id="bikeSubtitle">Earn 1 Gold per minute cycled!</div>
+        <div class="input-row">
+          <input type="number" id="bikeMinsInput" placeholder="Minutes ridden (e.g. 20)" min="1" max="300" />
+          <button class="btn btn-blue" id="logBikeBtn">+ Log Ride</button>
+        </div>
+        <div id="bikeHistoryList" style="margin-top:10px;"></div>
+      </div>
+
+      <!-- Side Quests -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🧭 SIDE QUESTS</h2>
+          <span class="badge">One-Off Wins</span>
+        </div>
+        <div id="sideQuestsList"></div>
+        <div class="input-row">
+          <input type="text" id="newSideQuestTitle" placeholder="New side quest (e.g. Book haircut)" />
+          <input type="number" id="newSideQuestPts" value="30" min="5" max="1000" style="max-width:74px;" />
+          <button class="btn btn-secondary" id="addSideQuestBtn">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: DASHBOARD -->
+    <div id="tab-dashboard" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🛡️ GUILD RECORD</h2>
+          <button class="btn btn-green" id="dashExportCsvBtn" style="padding:5px 10px; font-size:0.7rem;">📥 Export CSV</button>
+        </div>
+
+        <div class="rank-banner">
+          <div>
+            <div class="small-note" style="margin-top:0;">Current Guild Rank</div>
+            <div class="rank-title" id="guildRankTitle">🪙 Initiate</div>
+          </div>
+          <span class="badge badge-amber" id="guildRankNext">Next: Squire</span>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box coral">
+            <div class="stat-num" id="statStreak">0 🔥</div>
+            <div class="stat-label">All-Clear Streak</div>
+          </div>
+          <div class="stat-box mint">
+            <div class="stat-num" id="statAllClearDays">0</div>
+            <div class="stat-label">100% Clear Days</div>
+          </div>
+          <div class="stat-box sky">
+            <div class="stat-num" id="statBikeTotal">0m</div>
+            <div class="stat-label">Total Bike Mins</div>
+          </div>
+          <div class="stat-box amber">
+            <div class="stat-num" id="statTasksTotal">0</div>
+            <div class="stat-label">Quests Completed</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">⚖️ REALM BALANCE (CATEGORIES)</h2>
+        </div>
+        <div class="small-note" style="margin-top:0;">Completed quests grouped by area of life.</div>
+        <div class="cat-grid" id="categoryBalanceGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🗓️ LAST 7 DAYS CHRONICLE</h2>
+        </div>
+        <div class="small-note" id="last7SummaryText">Loading weekly summary...</div>
+        <div id="habitBreakdownList" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📖 DAILY COMPLETION LOG</h2>
+        </div>
+        <div id="dailyLogList" class="small-note">No daily activity logged yet.</div>
+      </div>
+    </div>
+
+    <!-- TAB 4: REWARDS SHOP -->
+    <div id="tab-rewards" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg class="ico-inline" viewBox="0 0 24 24"><use href="#icon-gold-pouch"></use></svg>
+            GUILD TREASURY SHOP
+          </h2>
+          <span class="badge badge-green">
+            <svg class="ico-inline" viewBox="0 0 24 24"><use href="#icon-gold-pouch"></use></svg>
+            Purse: <span id="shopPointsDisplay">0</span>g
+          </span>
+        </div>
+        <p class="small-note" style="margin-top:0;">Spend your hard-earned Gold on guilt-free gaming, treats, and rest! Add an optional cap to keep rewards balanced.</p>
+        <div id="rewardsList" style="margin-top:9px;"></div>
+        <div class="input-row">
+          <input type="text" id="newRewardTitle" placeholder="New reward (e.g. 1 hr ARC Raiders)" />
+          <input type="number" id="newRewardCost" value="80" min="5" max="5000" style="max-width:78px;" />
+        </div>
+        <div class="input-row">
+          <select id="newRewardCap" style="flex:1;">
+            <option value="none">No cap</option>
+            <option value="day">Max 1 / day</option>
+            <option value="week">Max 1 / week</option>
+          </select>
+          <button class="btn" id="addRewardBtn">+ Add Reward</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📜 CLAIMED REWARDS</h2>
+        </div>
+        <div id="redeemedHistory" class="small-note">No rewards claimed yet. Complete some quests first!</div>
+      </div>
+    </div>
+
+    <!-- TAB 5: CUSTOMISE & EXPORT -->
+    <div id="tab-custom" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🪶 EDIT DAILY ROUTINE</h2>
+        </div>
+        <p class="small-note" style="margin-top:0;">These recurring quests appear automatically on every day's ledger. Tap Edit to change a title, points, or category.</p>
+        <div id="templateTasksList" style="margin-top:9px;"></div>
+        <div class="input-row">
+          <input type="text" id="newTemplateTitle" placeholder="New daily quest (e.g. Walk & feed dog)" />
+          <input type="number" id="newTemplatePts" value="15" min="1" max="500" style="max-width:74px;" />
+        </div>
+        <div class="input-row">
+          <select id="newTemplateCat" style="flex:1;">
+            <option value="Home">🏡 Home</option>
+            <option value="Dog">🐾 Dog</option>
+            <option value="Partner">💛 Partner</option>
+            <option value="Self">🌿 Self</option>
+            <option value="Admin">📋 Admin</option>
+          </select>
+          <button class="btn" id="addTemplateBtn">+ Add</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎯 BONUS & STEED GOAL</h2>
+        </div>
+        <div class="input-row">
+          <div style="flex:1;">
+            <div class="small-note">All-Clear Daily Bonus (Gold)</div>
+            <input type="number" id="settingBonusPts" min="0" max="1000" style="width:100%; margin-top:4px;" />
+          </div>
+          <div style="flex:1;">
+            <div class="small-note">Bike Challenge Goal (mins)</div>
+            <input type="number" id="settingBikeGoal" min="10" max="10000" style="width:100%; margin-top:4px;" />
+          </div>
+        </div>
+        <button class="btn btn-secondary" id="saveSettingsBtn" style="margin-top:10px; width:100%;">Save Guild Settings</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📤 EXPORT & OFFLINE BACKUP</h2>
+          <span class="badge badge-amber" id="lastBackupBadge">No backup yet</span>
+        </div>
+        <p class="small-note" style="margin-top:0;">Export a spreadsheet (.csv) of your daily completions & bike logs, or save a full backup (.json) to your iPhone Files.</p>
+        <div class="input-row">
+          <button class="btn btn-green" id="exportCsvBtn" style="flex:1;">📥 Export CSV</button>
+          <button class="btn btn-blue" id="exportJsonFileBtn" style="flex:1;">💾 Backup File</button>
+        </div>
+        <div class="input-row">
+          <button class="btn btn-outline" id="exportBackupBtn" style="flex:1;">Copy Backup Code</button>
+          <button class="btn btn-outline" id="importBackupBtn" style="flex:1;">Restore Backup</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 5-Tab Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-today">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5C3.9 4 3 4.9 3 6v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 4l1.2 2.5 2.8.4-2 2 .5 2.8L12 16.4 9.5 17.7l.5-2.8-2-2 2.8-.4L12 12z"/></svg>
+      </span>
+      <span>Today</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-quests">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6C4.9 2 4 2.9 4 4v15c0 1.7 1.3 3 3 3h11c1.7 0 3-1.3 3-3v-3h-3V6l-4-4zm-1 2.5L15.5 7H13V4.5zM7 20c-.6 0-1-.4-1-1V4h5v5h5v7H9v2h10v1c0 .6-.4 1-1 1H7z"/></svg>
+      </span>
+      <span>Quests</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-dashboard">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L4 5.5v6c0 5.3 3.4 10.1 8 11.5 4.6-1.4 8-6.2 8-11.5v-6L12 2zm0 3.1l5 2.2v4.2c0 3.9-2.4 7.5-5 8.8V5.1z"/></svg>
+      </span>
+      <span>Dashboard</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-rewards">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24"><use href="#icon-gold-pouch"></use></svg>
+      </span>
+      <span>Shop</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-custom">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.7 3.3c-1.5-1.5-4.3-1-6.9 1.6L8.3 10.4 6 15.5l-3 3 1.4 1.4 3-3 5.1-2.3 5.5-5.5c2.6-2.6 3.1-5.4 1.7-6.8zM9.8 14.2l-1.9.9.9-1.9 4.5-4.5 1 1-4.5 4.5z"/></svg>
+      </span>
+      <span>Customise</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "questPlannerData_v1";
+    const CAT_ICONS = {
+      Dog: "🐾",
+      Home: "🏡",
+      Partner: "💛",
+      Self: "🌿",
+      Admin: "📋"
+    };
+
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDateOffset(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatFutureOffset(daysAhead) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysAhead);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return { dateStr: `${y}-${m}-${day}`, dayObj: d };
+    }
+
+    const defaultData = {
+      points: 40,
+      allClearBonus: 25,
+      bikeGoal: 500,
+      lastBackupDate: "",
+      dailyTemplates: [
+        { id: "t1", title: "Walk, feed & care for dog", pts: 15, category: "Dog" },
+        { id: "t2", title: "15-min house tidy reset", pts: 15, category: "Home" },
+        { id: "t3", title: "Healthy meal / water check", pts: 10, category: "Self" },
+        { id: "t4", title: "Quality time / check-in with partner", pts: 15, category: "Partner" },
+        { id: "t5", title: "Self-care / movement", pts: 15, category: "Self" }
+      ],
+      days: {},
+      bikeLogs: [],
+      missions: [
+        { id: "m1", title: "Plan & prep meals for the week", current: 1, target: 4, pts: 120 },
+        { id: "m2", title: "Declutter & refresh living spaces", current: 0, target: 3, pts: 100 }
+      ],
+      sideQuests: [
+        { id: "sq1", title: "Book & get a haircut", pts: 40, done: false },
+        { id: "sq2", title: "Deep clean dog's bed & toys", pts: 30, done: false },
+        { id: "sq3", title: "Plan a fun date night / activity", pts: 45, done: false }
+      ],
+      taskPool: [
+        { id: "p1", title: "Wipe kitchen counters & clear sink", pts: 15, size: "10m", category: "Home" },
+        { id: "p2", title: "Brush dog & check water bowl", pts: 10, size: "5m", category: "Dog" },
+        { id: "p3", title: "Sort 1 pile of post/admin", pts: 20, size: "10m", category: "Admin" }
+      ],
+      rewards: [
+        { id: "r1", title: "60 mins ARC Raiders or Waterpark Simulator", cost: 75, cap: "day" },
+        { id: "r2", title: "Favourite takeaway / fancy coffee treat", cost: 120, cap: "week" },
+        { id: "r3", title: "Guilt-free lazy gaming afternoon", cost: 200, cap: "week" }
+      ],
+      redeemed: []
+    };
+
+    let state = loadState();
+    let selectedDate = getTodayStr();
+    let viewYear = new Date().getFullYear();
+    let viewMonth = new Date().getMonth();
+    let editingTemplateIndex = null;
+    let poolFilter = "any";
+    let currentRolledTaskId = null;
+    let currentRolledMultiplier = 1;
+    let undoSnapshot = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultData));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(defaultData)),
+          ...parsed,
+          taskPool: Array.isArray(parsed.taskPool) ? parsed.taskPool : JSON.parse(JSON.stringify(defaultData.taskPool))
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateHeader();
+    }
+
+    function showToast(msg, allowUndo = false) {
+      const t = document.getElementById("toast");
+      const text = document.getElementById("toastText");
+      const undoBtn = document.getElementById("toastUndoBtn");
+      text.textContent = msg;
+      undoBtn.style.display = allowUndo && undoSnapshot ? "inline-block" : "none";
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.classList.remove("show");
+        undoSnapshot = null;
+      }, allowUndo ? 4200 : 2400);
+    }
+
+    function captureUndo() {
+      undoSnapshot = JSON.stringify(state);
+    }
+
+    document.getElementById("toastUndoBtn").onclick = () => {
+      if (!undoSnapshot) return;
+      state = JSON.parse(undoSnapshot);
+      undoSnapshot = null;
+      saveState();
+      renderAll();
+      showToast("↩ Undone!");
+    };
+
+    function getDayRecord(dateStr) {
+      if (!state.days[dateStr]) {
+        state.days[dateStr] = {
+          completedIds: [],
+          extraTasks: [],
+          bonusClaimed: false,
+          customColor: ""
+        };
+      }
+      return state.days[dateStr];
+    }
+
+    function isDayAllClear(dateStr) {
+      const rec = state.days[dateStr];
+      if (!rec) return false;
+      const doneT = rec.completedIds.filter(id => state.dailyTemplates.some(t => t.id === id)).length;
+      const doneE = rec.extraTasks.filter(t => t.done).length;
+      const tot = state.dailyTemplates.length + rec.extraTasks.length;
+      return tot > 0 && (doneT + doneE === tot);
+    }
+
+    function computeGuildStats() {
+      let allClearCount = 0;
+      let totalTasksDone = 0;
+      const categoryCounts = { Dog: 0, Home: 0, Partner: 0, Self: 0, Admin: 0 };
+
+      Object.keys(state.days).forEach(dateStr => {
+        const rec = state.days[dateStr];
+        if (!rec) return;
+        const doneTemplates = rec.completedIds.filter(id => {
+          const t = state.dailyTemplates.find(x => x.id === id);
+          if (t) {
+            const cat = t.category || "Home";
+            categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
+            return true;
+          }
+          return false;
+        }).length;
+        const doneExtras = rec.extraTasks.filter(t => {
+          if (t.done) {
+            const cat = t.category || "Home";
+            categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
+            return true;
+          }
+          return false;
+        }).length;
+        const totalForDay = state.dailyTemplates.length + rec.extraTasks.length;
+        totalTasksDone += (doneTemplates + doneExtras);
+        if (totalForDay > 0 && (doneTemplates + doneExtras === totalForDay)) {
+          allClearCount++;
+        }
+      });
+
+      let streak = 0;
+      let checkOffset = 0;
+      if (!isDayAllClear(formatDateOffset(0)) && isDayAllClear(formatDateOffset(1))) {
+        checkOffset = 1;
+      }
+      while (isDayAllClear(formatDateOffset(checkOffset))) {
+        streak++;
+        checkOffset++;
+      }
+
+      return { streak, allClearCount, totalTasksDone, categoryCounts };
+    }
+
+    function getGuildRank(allClearCount, totalTasksDone) {
+      const score = allClearCount * 5 + totalTasksDone;
+      if (score >= 250) return { title: "👑 Guildmaster", next: "Max Rank Reached" };
+      if (score >= 120) return { title: "🛡️ Warden", next: "Next: Guildmaster" };
+      if (score >= 40)  return { title: "⚔️ Squire", next: "Next: Warden" };
+      return { title: "🪙 Initiate", next: "Next: Squire" };
+    }
+
+    function updateHeader() {
+      const stats = computeGuildStats();
+      document.getElementById("pointsDisplay").textContent = state.points.toLocaleString();
+      document.getElementById("shopPointsDisplay").textContent = state.points;
+      document.getElementById("headerStreakDisplay").textContent = stats.streak;
+      document.getElementById("headerAllClearDisplay").textContent = stats.allClearCount;
+      document.getElementById("allClearBadge").textContent = `All-Clear Bonus: +${state.allClearBonus}g`;
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        editingTemplateIndex = null;
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        renderAll();
+      });
+    });
+
+    document.getElementById("jumpTodayBtn").onclick = () => {
+      const now = new Date();
+      selectedDate = getTodayStr();
+      viewYear = now.getFullYear();
+      viewMonth = now.getMonth();
+      renderToday();
+      renderCalendar();
+    };
+
+    function renderLookahead() {
+      const strip = document.getElementById("lookaheadStrip");
+      strip.innerHTML = "";
+      const dayLetters = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      for (let i = 0; i < 7; i++) {
+        const { dateStr, dayObj } = formatFutureOffset(i);
+        const rec = state.days[dateStr];
+        const hasPlan = rec && rec.extraTasks && rec.extraTasks.length > 0;
+        const hasRide = state.bikeLogs.some(b => b.date === dateStr);
+        const pill = document.createElement("button");
+        pill.className = "lookahead-pill" + (dateStr === selectedDate ? " active" : "");
+        pill.innerHTML = `
+          <span class="lookahead-day">${i === 0 ? "Today" : dayLetters[dayObj.getDay()]}</span>
+          <span class="lookahead-num">${dayObj.getDate()}</span>
+          <span class="lookahead-icons">${hasPlan ? "📜" : ""}${hasRide ? "🐎" : ""}</span>
+        `;
+        pill.onclick = () => {
+          selectedDate = dateStr;
+          viewYear = dayObj.getFullYear();
+          viewMonth = dayObj.getMonth();
+          renderToday();
+          renderCalendar();
+        };
+        strip.appendChild(pill);
+      }
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById("calGrid");
+      const label = document.getElementById("calMonthLabel");
+      const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      label.textContent = `${monthNames[viewMonth]} ${viewYear}`;
+      grid.innerHTML = "";
+
+      const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+      const startOffset = (firstDay + 6) % 7;
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+      for (let i = 0; i < startOffset; i++) {
+        const empty = document.createElement("div");
+        empty.className = "cal-day empty";
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const cell = document.createElement("div");
+        cell.className = "cal-day";
+        if (dateStr === selectedDate) cell.classList.add("selected");
+
+        const rec = state.days[dateStr];
+        const totalTasks = state.dailyTemplates.length + (rec ? rec.extraTasks.length : 0);
+        const doneTemplates = rec ? rec.completedIds.filter(id => state.dailyTemplates.some(t => t.id === id)).length : 0;
+        const doneExtras = rec ? rec.extraTasks.filter(t => t.done).length : 0;
+        const doneCount = doneTemplates + doneExtras;
+        const isComplete = totalTasks > 0 && doneCount === totalTasks;
+
+        if (isComplete) cell.classList.add("complete");
+        else if (doneCount > 0) cell.classList.add("partial");
+
+        const top = document.createElement("div");
+        top.className = "cal-day-top";
+        const num = document.createElement("span");
+        num.textContent = d;
+        top.appendChild(num);
+        if (isComplete) {
+          const star = document.createElement("span");
+          star.className = "cal-star";
+          star.textContent = "★";
+          top.appendChild(star);
+        }
+        cell.appendChild(top);
+
+        const dots = document.createElement("div");
+        dots.className = "cal-dots";
+        const rodeBike = state.bikeLogs.some(b => b.date === dateStr);
+        if (rodeBike) {
+          const bSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          bSvg.setAttribute("class", "cal-steed-ico");
+          bSvg.setAttribute("viewBox", "0 0 24 24");
+          const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+          use.setAttribute("href", "#icon-medieval-steed");
+          bSvg.appendChild(use);
+          dots.appendChild(bSvg);
+        }
+        if (rec && rec.extraTasks && rec.extraTasks.length > 0) {
+          const pDot = document.createElement("span");
+          pDot.className = "dot-plan";
+          dots.appendChild(pDot);
+        }
+        cell.appendChild(dots);
+
+        cell.onclick = () => {
+          selectedDate = dateStr;
+          renderToday();
+          renderCalendar();
+        };
+
+        grid.appendChild(cell);
+      }
+      renderLookahead();
+    }
+
+    document.getElementById("prevMonthBtn").onclick = () => {
+      viewMonth--;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      renderCalendar();
+    };
+
+    document.getElementById("nextMonthBtn").onclick = () => {
+      viewMonth++;
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderCalendar();
+    };
+
+    function renderToday() {
+      const rec = getDayRecord(selectedDate);
+      const todayStr = getTodayStr();
+      const isToday = selectedDate === todayStr;
+      const isFuture = selectedDate > todayStr;
+
+      document.getElementById("selectedDateHeading").textContent = isToday
+        ? "DAILY QUESTS • TODAY"
+        : (isFuture ? `PLANNED • ${selectedDate}` : `LEDGER • ${selectedDate}`);
+
+      document.getElementById("jumpTodayBtn").style.display = isToday ? "none" : "inline-flex";
+
+      const list = document.getElementById("dailyTaskList");
+      list.innerHTML = "";
+
+      const allItems = [
+        ...state.dailyTemplates.map(t => ({
+          id: t.id,
+          title: t.title,
+          pts: t.pts,
+          category: t.category || "Home",
+          done: rec.completedIds.includes(t.id),
+          isTemplate: true
+        })),
+        ...rec.extraTasks.map(t => ({
+          id: t.id,
+          title: t.title,
+          pts: t.pts,
+          category: t.category || "Home",
+          done: t.done,
+          isTemplate: false
+        }))
+      ];
+
+      allItems.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "task-item" + (item.done ? " checked" : "");
+
+        const left = document.createElement("div");
+        left.className = "task-left";
+        left.onclick = () => toggleDayTask(item);
+
+        const box = document.createElement("div");
+        box.className = "check-box";
+        box.textContent = item.done ? "✓" : "";
+
+        const info = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "task-title";
+        title.textContent = item.isTemplate ? item.title : `📜 ${item.title}`;
+        const meta = document.createElement("div");
+        meta.className = "task-meta";
+        meta.innerHTML = `<span class="mini-tag">${CAT_ICONS[item.category] || "📌"} ${item.category}</span>`;
+        info.appendChild(title);
+        info.appendChild(meta);
+
+        left.appendChild(box);
+        left.appendChild(info);
+
+        const right = document.createElement("div");
+        right.style.display = "flex";
+        right.style.alignItems = "center";
+        right.style.gap = "6px";
+
+        const pts = document.createElement("span");
+        pts.className = "pts-tag";
+        pts.textContent = `(+${item.pts}g)`;
+        right.appendChild(pts);
+
+        if (!item.isTemplate) {
+          const del = document.createElement("button");
+          del.className = "btn btn-danger";
+          del.textContent = "✕";
+          del.onclick = () => deleteExtraTask(item.id);
+          right.appendChild(del);
+        }
+
+        row.appendChild(left);
+        row.appendChild(right);
+        list.appendChild(row);
+      });
+
+      const doneCount = allItems.filter(i => i.done).length;
+      const totalCount = allItems.length;
+      const pct = totalCount === 0 ? 0 : Math.round((doneCount / totalCount) * 100);
+      document.getElementById("dailyProgressBar").style.width = `${pct}%`;
+      document.getElementById("dailyProgressText").textContent =
+        rec.bonusClaimed
+          ? `ALL-CLEAR BONUS: +${state.allClearBonus}g claimed (${doneCount}/${totalCount} Completed)`
+          : `ALL-CLEAR BONUS: +${state.allClearBonus}g (${doneCount}/${totalCount} Completed)`;
+    }
+
+    function toggleDayTask(item) {
+      captureUndo();
+      const rec = getDayRecord(selectedDate);
+      let msg = "";
+      if (item.isTemplate) {
+        const idx = rec.completedIds.indexOf(item.id);
+        if (idx === -1) {
+          rec.completedIds.push(item.id);
+          state.points += Number(item.pts);
+          msg = `🪙 +${item.pts} Gold!`;
+        } else {
+          rec.completedIds.splice(idx, 1);
+          state.points = Math.max(0, state.points - Number(item.pts));
+          msg = `Unchecked ${item.title}`;
+        }
+      } else {
+        const task = rec.extraTasks.find(t => t.id === item.id);
+        if (task) {
+          task.done = !task.done;
+          if (task.done) {
+            state.points += Number(task.pts);
+            msg = `🪙 +${task.pts} Gold!`;
+          } else {
+            state.points = Math.max(0, state.points - Number(task.pts));
+            msg = `Unchecked ${task.title}`;
+          }
+        }
+      }
+
+      const totalTasks = state.dailyTemplates.length + rec.extraTasks.length;
+      const doneTemplates = rec.completedIds.filter(id => state.dailyTemplates.some(t => t.id === id)).length;
+      const doneExtras = rec.extraTasks.filter(t => t.done).length;
+      const allDone = totalTasks > 0 && (doneTemplates + doneExtras === totalTasks);
+
+      if (allDone && !rec.bonusClaimed) {
+        rec.bonusClaimed = true;
+        state.points += Number(state.allClearBonus);
+        msg = `⭐ ALL CLEAR! +${state.allClearBonus} Bonus Gold!`;
+      } else if (!allDone && rec.bonusClaimed) {
+        rec.bonusClaimed = false;
+        state.points = Math.max(0, state.points - Number(state.allClearBonus));
+      }
+
+      saveState();
+      showToast(msg, true);
+      renderToday();
+      renderCalendar();
+    }
+
+    document.getElementById("addExtraTaskBtn").onclick = () => {
+      const input = document.getElementById("extraTaskInput");
+      const ptsInput = document.getElementById("extraTaskPts");
+      const catInput = document.getElementById("extraTaskCat");
+      const title = input.value.trim();
+      const pts = Math.max(1, parseInt(ptsInput.value || "15", 10));
+      const category = catInput.value || "Home";
+      if (!title) return;
+
+      const rec = getDayRecord(selectedDate);
+      rec.extraTasks.push({ id: "ex_" + Date.now(), title, pts, category, done: false });
+      if (rec.bonusClaimed) {
+        rec.bonusClaimed = false;
+        state.points = Math.max(0, state.points - Number(state.allClearBonus));
+      }
+      input.value = "";
+      saveState();
+      showToast(selectedDate > getTodayStr() ? `📜 Planned for ${selectedDate}!` : "📜 Quest added!");
+      renderToday();
+      renderCalendar();
+    };
+
+    function deleteExtraTask(id) {
+      captureUndo();
+      const rec = getDayRecord(selectedDate);
+      const idx = rec.extraTasks.findIndex(t => t.id === id);
+      if (idx !== -1) {
+        if (rec.extraTasks[idx].done) {
+          state.points = Math.max(0, state.points - Number(rec.extraTasks[idx].pts));
+        }
+        rec.extraTasks.splice(idx, 1);
+        saveState();
+        showToast("Removed task", true);
+        renderToday();
+        renderCalendar();
+      }
+    }
+
+    /* Bounty Board (Filtered & Weighted Dice Pool) */
+    document.querySelectorAll("#poolFilterRow .filter-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#poolFilterRow .filter-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        poolFilter = chip.dataset.filter;
+        currentRolledTaskId = null;
+        renderTaskPool();
+      });
+    });
+
+    function getFilteredPool() {
+      return state.taskPool.filter(item => {
+        if (poolFilter === "any") return true;
+        if (poolFilter === "10m") return item.size === "5m" || item.size === "10m";
+        return item.category === poolFilter;
+      });
+    }
+
+    document.getElementById("rollBountyBtn").onclick = () => {
+      const candidates = getFilteredPool();
+      if (candidates.length === 0) {
+        showToast("No tasks match that filter!");
+        return;
+      }
+      let pool = candidates;
+      if (candidates.length > 1 && currentRolledTaskId) {
+        pool = candidates.filter(c => c.id !== currentRolledTaskId);
+      }
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      currentRolledTaskId = picked.id;
+      currentRolledMultiplier = document.getElementById("doubleBountyToggle").checked ? 2 : 1;
+      renderTaskPool(true);
+    };
+
+    document.getElementById("addPoolTaskBtn").onclick = () => {
+      const titleInput = document.getElementById("poolTaskTitle");
+      const ptsInput = document.getElementById("poolTaskPts");
+      const sizeInput = document.getElementById("poolTaskSize");
+      const catInput = document.getElementById("poolTaskCat");
+      const title = titleInput.value.trim();
+      const pts = Math.max(5, parseInt(ptsInput.value || "20", 10));
+      if (!title) return;
+
+      state.taskPool.push({
+        id: "p_" + Date.now(),
+        title,
+        pts,
+        size: sizeInput.value || "10m",
+        category: catInput.value || "Home"
+      });
+      titleInput.value = "";
+      saveState();
+      showToast("🎲 Added to Bounty Board!");
+      renderTaskPool();
+    };
+
+    window.sendPoolToToday = function(id) {
+      const idx = state.taskPool.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      captureUndo();
+      const task = state.taskPool[idx];
+      const mult = (currentRolledTaskId === id && currentRolledMultiplier === 2) ? 2 : 1;
+      const rec = getDayRecord(getTodayStr());
+      rec.extraTasks.push({
+        id: "ex_" + Date.now(),
+        title: mult === 2 ? `${task.title} (2× Bounty)` : task.title,
+        pts: Number(task.pts) * mult,
+        category: task.category || "Home",
+        done: false
+      });
+      if (rec.bonusClaimed) {
+        rec.bonusClaimed = false;
+        state.points = Math.max(0, state.points - Number(state.allClearBonus));
+      }
+      state.taskPool.splice(idx, 1);
+      if (currentRolledTaskId === id) currentRolledTaskId = null;
+      saveState();
+      showToast("📜 Sent to Today's Quests!", true);
+      renderTaskPool();
+      renderToday();
+      renderCalendar();
+    };
+
+    window.completePoolNow = function(id) {
+      const idx = state.taskPool.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      captureUndo();
+      const task = state.taskPool[idx];
+      const mult = (currentRolledTaskId === id && currentRolledMultiplier === 2) ? 2 : 1;
+      const award = Number(task.pts) * mult;
+      state.points += award;
+      const rec = getDayRecord(getTodayStr());
+      rec.extraTasks.push({
+        id: "ex_" + Date.now(),
+        title: mult === 2 ? `${task.title} (2× Bounty)` : task.title,
+        pts: award,
+        category: task.category || "Home",
+        done: true
+      });
+      state.taskPool.splice(idx, 1);
+      if (currentRolledTaskId === id) currentRolledTaskId = null;
+      saveState();
+      showToast(`🎲 Bounty claimed! +${award} Gold!`, true);
+      renderTaskPool();
+      renderToday();
+      renderCalendar();
+    };
+
+    window.deletePoolTask = function(id) {
+      const idx = state.taskPool.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      captureUndo();
+      state.taskPool.splice(idx, 1);
+      if (currentRolledTaskId === id) currentRolledTaskId = null;
+      saveState();
+      showToast("Removed from pool", true);
+      renderTaskPool();
+    };
+
+    function renderTaskPool(animate = false) {
+      document.getElementById("poolCountBadge").textContent = `${state.taskPool.length} in pool`;
+      const spotlight = document.getElementById("bountySpotlight");
+      const rolled = state.taskPool.find(p => p.id === currentRolledTaskId);
+
+      if (rolled) {
+        const award = Number(rolled.pts) * currentRolledMultiplier;
+        spotlight.innerHTML = `
+          <div class="bounty-spotlight ${animate ? "rolling" : ""}">
+            <div class="small-note" style="margin-top:0; font-weight:700;">🎲 DRAWN BOUNTY ${currentRolledMultiplier === 2 ? "• 2× GOLD!" : ""}</div>
+            <div class="task-title" style="font-size:1rem; margin:4px 0;">${rolled.title}</div>
+            <div class="task-meta" style="margin-bottom:8px;">
+              <span class="mini-tag">${CAT_ICONS[rolled.category] || "📌"} ${rolled.category}</span>
+              <span class="mini-tag">⏱ ${rolled.size}</span>
+              <span class="pts-tag">(+${award}g)</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-green" style="flex:1;" onclick="completePoolNow('${rolled.id}')">✓ Done Now</button>
+              <button class="btn btn-blue" style="flex:1;" onclick="sendPoolToToday('${rolled.id}')">📜 Send to Today</button>
+              <button class="btn btn-outline" onclick="document.getElementById('rollBountyBtn').click()">🎲 Reroll</button>
+            </div>
+          </div>
+        `;
+      } else {
+        spotlight.innerHTML = "";
+      }
+
+      const list = document.getElementById("poolTaskList");
+      list.innerHTML = "";
+      const filtered = getFilteredPool();
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="small-note">No tasks in this view yet. Add one above!</div>`;
+        return;
+      }
+      filtered.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "task-item";
+        row.innerHTML = `
+          <div style="min-width:0; flex:1;">
+            <div class="task-title">${item.title}</div>
+            <div class="task-meta">
+              <span class="mini-tag">${CAT_ICONS[item.category] || "📌"} ${item.category}</span>
+              <span class="mini-tag">⏱ ${item.size}</span>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:5px;">
+            <span class="pts-tag">(+${item.pts}g)</span>
+            <button class="btn btn-outline" style="padding:4px 7px; font-size:0.68rem;" onclick="sendPoolToToday('${item.id}')" title="Send to Today">📜</button>
+            <button class="btn btn-danger" onclick="deletePoolTask('${item.id}')">✕</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function renderQuests() {
+      renderTaskPool(false);
+
+      const totalMins = state.bikeLogs.reduce((sum, b) => sum + Number(b.mins), 0);
+      const goal = Number(state.bikeGoal) || 500;
+      const pct = Math.min(100, Math.round((totalMins / goal) * 100));
+
+      document.getElementById("bikeTotalBadge").textContent = `${totalMins} / ${goal} mins`;
+      document.getElementById("bikeProgressBar").style.width = `${pct}%`;
+      document.getElementById("bikeSubtitle").textContent =
+        totalMins >= goal
+          ? `🏆 Expedition goal conquered (${totalMins} mins)! Keep riding!`
+          : `${goal - totalMins} mins remaining to reach your ${goal}-minute milestone (1g/min).`;
+
+      const bikeList = document.getElementById("bikeHistoryList");
+      bikeList.innerHTML = "";
+      state.bikeLogs.slice().reverse().slice(0, 5).forEach(log => {
+        const div = document.createElement("div");
+        div.className = "task-item";
+        div.innerHTML = `<div><svg class="ico-inline" viewBox="0 0 24 24"><use href="#icon-medieval-steed"></use></svg> <strong>${log.mins} mins</strong> <span class="small-note">on ${log.date}</span></div><span class="pts-tag">(+${log.mins}g)</span>`;
+        bikeList.appendChild(div);
+      });
+
+      const mList = document.getElementById("missionsList");
+      mList.innerHTML = "";
+      state.missions.forEach((m, idx) => {
+        const done = m.current >= m.target;
+        const mPct = Math.min(100, Math.round((m.current / m.target) * 100));
+        const card = document.createElement("div");
+        card.className = "task-item" + (done ? " checked" : "");
+        card.style.flexDirection = "column";
+        card.style.alignItems = "stretch";
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div class="task-title">${m.title}</div>
+            <span class="pts-tag">(+${m.pts}g)</span>
+          </div>
+          <div class="progress-wrap"><div class="progress-fill" style="width:${mPct}%"></div></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+            <span class="small-note">Step ${m.current} of ${m.target} (${mPct}%)</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              ${!done ? `<button class="btn btn-purple" style="padding:5px 10px; font-size:0.7rem;" onclick="advanceMission(${idx})">+1 Step</button>` : `<span class="badge badge-green">Complete!</span>`}
+              <button class="btn btn-danger" onclick="deleteMission(${idx})">✕</button>
+            </div>
+          </div>
+        `;
+        mList.appendChild(card);
+      });
+
+      const sqList = document.getElementById("sideQuestsList");
+      sqList.innerHTML = "";
+      state.sideQuests.forEach((sq, idx) => {
+        const row = document.createElement("div");
+        row.className = "task-item" + (sq.done ? " checked" : "");
+        row.innerHTML = `
+          <div class="task-left" onclick="toggleSideQuest(${idx})">
+            <div class="check-box">${sq.done ? "✓" : ""}</div>
+            <div class="task-title">${sq.title}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="pts-tag">(+${sq.pts}g)</span>
+            <button class="btn btn-danger" onclick="deleteSideQuest(${idx})">✕</button>
+          </div>
+        `;
+        sqList.appendChild(row);
+      });
+    }
+
+    document.getElementById("logBikeBtn").onclick = () => {
+      const input = document.getElementById("bikeMinsInput");
+      const mins = parseInt(input.value, 10);
+      if (!mins || mins <= 0) return;
+      captureUndo();
+      state.bikeLogs.push({ id: "b_" + Date.now(), date: selectedDate, mins });
+      state.points += mins;
+      input.value = "";
+      saveState();
+      showToast(`🐎 +${mins} mins & +${mins} Gold!`, true);
+      renderQuests();
+      renderCalendar();
+    };
+
+    window.advanceMission = function(idx) {
+      const m = state.missions[idx];
+      if (m.current < m.target) {
+        captureUndo();
+        m.current++;
+        const msg = m.current === m.target ? `🏰 Mission Complete! +${m.pts} Gold!` : `🔥 Mission step ${m.current}/${m.target}`;
+        if (m.current === m.target) state.points += Number(m.pts);
+        saveState();
+        showToast(msg, true);
+        renderQuests();
+      }
+    };
+
+    window.deleteMission = function(idx) {
+      captureUndo();
+      state.missions.splice(idx, 1);
+      saveState();
+      showToast("Mission removed", true);
+      renderQuests();
+    };
+
+    document.getElementById("addMissionBtn").onclick = () => {
+      const title = document.getElementById("newMissionTitle").value.trim();
+      const target = Math.max(1, parseInt(document.getElementById("newMissionSteps").value || "4", 10));
+      const pts = Math.max(5, parseInt(document.getElementById("newMissionPts").value || "100", 10));
+      if (!title) return;
+      state.missions.push({ id: "m_" + Date.now(), title, current: 0, target, pts });
+      document.getElementById("newMissionTitle").value = "";
+      saveState();
+      renderQuests();
+    };
+
+    window.toggleSideQuest = function(idx) {
+      captureUndo();
+      const sq = state.sideQuests[idx];
+      sq.done = !sq.done;
+      if (sq.done) state.points += Number(sq.pts);
+      else state.points = Math.max(0, state.points - Number(sq.pts));
+      saveState();
+      showToast(sq.done ? `🧭 Side Quest Complete! +${sq.pts} Gold!` : "Unchecked side quest", true);
+      renderQuests();
+    };
+
+    window.deleteSideQuest = function(idx) {
+      captureUndo();
+      state.sideQuests.splice(idx, 1);
+      saveState();
+      showToast("Side quest removed", true);
+      renderQuests();
+    };
+
+    document.getElementById("addSideQuestBtn").onclick = () => {
+      const title = document.getElementById("newSideQuestTitle").value.trim();
+      const pts = Math.max(5, parseInt(document.getElementById("newSideQuestPts").value || "30", 10));
+      if (!title) return;
+      state.sideQuests.push({ id: "sq_" + Date.now(), title, pts, done: false });
+      document.getElementById("newSideQuestTitle").value = "";
+      saveState();
+      renderQuests();
+    };
+
+    function renderDashboard() {
+      const allDates = new Set([
+        ...Object.keys(state.days),
+        ...state.bikeLogs.map(b => b.date)
+      ]);
+      const sortedDates = Array.from(allDates).sort().reverse();
+      const stats = computeGuildStats();
+      const totalBikeMins = state.bikeLogs.reduce((sum, b) => sum + Number(b.mins), 0);
+      const rank = getGuildRank(stats.allClearCount, stats.totalTasksDone);
+
+      document.getElementById("guildRankTitle").textContent = rank.title;
+      document.getElementById("guildRankNext").textContent = rank.next;
+      document.getElementById("statStreak").textContent = `${stats.streak} 🔥`;
+      document.getElementById("statAllClearDays").textContent = stats.allClearCount;
+      document.getElementById("statBikeTotal").textContent = `${totalBikeMins}m`;
+      document.getElementById("statTasksTotal").textContent = stats.totalTasksDone;
+
+      const catGrid = document.getElementById("categoryBalanceGrid");
+      catGrid.innerHTML = "";
+      Object.keys(CAT_ICONS).forEach(cat => {
+        const count = stats.categoryCounts[cat] || 0;
+        const pill = document.createElement("div");
+        pill.className = "cat-pill";
+        pill.innerHTML = `<span>${CAT_ICONS[cat]} ${cat}</span><strong>${count}</strong>`;
+        catGrid.appendChild(pill);
+      });
+
+      let weekTasks = 0;
+      let weekBike = 0;
+      let weekAllClear = 0;
+      for (let i = 0; i < 7; i++) {
+        const dStr = formatDateOffset(i);
+        const rec = state.days[dStr];
+        if (rec) {
+          const dT = rec.completedIds.filter(id => state.dailyTemplates.some(t => t.id === id)).length;
+          const dE = rec.extraTasks.filter(t => t.done).length;
+          weekTasks += (dT + dE);
+          if (isDayAllClear(dStr)) weekAllClear++;
+        }
+        weekBike += state.bikeLogs.filter(b => b.date === dStr).reduce((s, b) => s + Number(b.mins), 0);
+      }
+
+      document.getElementById("last7SummaryText").textContent =
+        `In the past 7 days you completed ${weekTasks} quests, earned ${weekAllClear} All-Clear star(s), and rode ${weekBike} minutes.`;
+
+      const habitList = document.getElementById("habitBreakdownList");
+      habitList.innerHTML = "";
+      state.dailyTemplates.forEach(t => {
+        let hits = 0;
+        for (let i = 0; i < 30; i++) {
+          const rec = state.days[formatDateOffset(i)];
+          if (rec && rec.completedIds.includes(t.id)) hits++;
+        }
+        const pct = Math.round((hits / 30) * 100);
+        const item = document.createElement("div");
+        item.style.marginBottom = "9px";
+        item.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700;">
+            <span>${t.title}</span>
+            <span class="small-note" style="margin-top:0;">${hits}/30 days (${pct}%)</span>
+          </div>
+          <div class="progress-wrap" style="height:8px;">
+            <div class="progress-fill" style="width:${pct}%"></div>
+          </div>
+        `;
+        habitList.appendChild(item);
+      });
+
+      const logDiv = document.getElementById("dailyLogList");
+      const loggedRows = [];
+      sortedDates.forEach(dateStr => {
+        const rec = state.days[dateStr];
+        const doneT = rec ? rec.completedIds.filter(id => state.dailyTemplates.some(t => t.id === id)).length : 0;
+        const doneE = rec ? rec.extraTasks.filter(t => t.done).length : 0;
+        const totalForDay = state.dailyTemplates.length + (rec ? rec.extraTasks.length : 0);
+        const dayBike = state.bikeLogs.filter(b => b.date === dateStr).reduce((s, b) => s + Number(b.mins), 0);
+        const allClear = totalForDay > 0 && (doneT + doneE === totalForDay);
+
+        if ((doneT + doneE) === 0 && dayBike === 0) return;
+        loggedRows.push({ dateStr, doneCount: doneT + doneE, totalForDay, dayBike, allClear });
+      });
+
+      if (loggedRows.length === 0) {
+        logDiv.textContent = "No daily activity logged yet. Seal a quest or log a bike ride to begin your chronicle!";
+      } else {
+        logDiv.innerHTML = "";
+        loggedRows.slice(0, 14).forEach(entry => {
+          const row = document.createElement("div");
+          row.className = "task-item" + (entry.allClear ? " checked" : "");
+          row.innerHTML = `
+            <div>
+              <div class="task-title">${entry.allClear ? "⭐ " : ""}${entry.dateStr}</div>
+              <div class="task-meta">${entry.doneCount}/${entry.totalForDay} quests • ${entry.dayBike} bike mins</div>
+            </div>
+            <span class="badge ${entry.allClear ? "badge-green" : ""}">${entry.allClear ? "All-Clear" : "Logged"}</span>
+          `;
+          logDiv.appendChild(row);
+        });
+      }
+    }
+
+    function countRewardClaimsInPeriod(title, cap) {
+      if (!cap || cap === "none") return 0;
+      const todayStr = getTodayStr();
+      if (cap === "day") {
+        return state.redeemed.filter(h => h.title === title && h.date === todayStr).length;
+      }
+      if (cap === "week") {
+        const last7 = new Set();
+        for (let i = 0; i < 7; i++) last7.add(formatDateOffset(i));
+        return state.redeemed.filter(h => h.title === title && last7.has(h.date)).length;
+      }
+      return 0;
+    }
+
+    function renderRewards() {
+      const list = document.getElementById("rewardsList");
+      list.innerHTML = "";
+      state.rewards.forEach((r, idx) => {
+        const canAfford = state.points >= r.cost;
+        const cap = r.cap || "none";
+        const used = countRewardClaimsInPeriod(r.title, cap);
+        const capHit = (cap === "day" || cap === "week") && used >= 1;
+        const capLabel = cap === "day" ? "Max 1/day" : (cap === "week" ? "Max 1/week" : "");
+
+        const card = document.createElement("div");
+        card.className = "reward-card";
+        card.innerHTML = `
+          <div>
+            <div class="reward-title">${r.title}</div>
+            <div class="reward-sub">
+              <svg class="ico-inline" viewBox="0 0 24 24"><use href="#icon-gold-pouch"></use></svg>
+              Cost: ${r.cost} Gold
+              ${capLabel ? `<span class="mini-tag">${capHit ? "⏳ Claimed" : capLabel}</span>` : ""}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="btn" style="${(canAfford && !capHit) ? "" : "opacity:0.45;"}" onclick="redeemReward(${idx})">Claim</button>
+            <button class="btn btn-danger" onclick="deleteReward(${idx})">✕</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      const hist = document.getElementById("redeemedHistory");
+      if (state.redeemed.length === 0) {
+        hist.textContent = "No rewards claimed yet. Complete some quests first!";
+      } else {
+        hist.innerHTML = state.redeemed.slice().reverse().slice(0, 10)
+          .map(h => `• <strong>${h.title}</strong> (${h.cost}g) — ${h.date}`)
+          .join("<br/>");
+      }
+    }
+
+    window.redeemReward = function(idx) {
+      const r = state.rewards[idx];
+      const cap = r.cap || "none";
+      if ((cap === "day" || cap === "week") && countRewardClaimsInPeriod(r.title, cap) >= 1) {
+        showToast(cap === "day" ? "Already claimed today (1/day cap)" : "Already claimed this week (1/week cap)");
+        return;
+      }
+      if (state.points < r.cost) {
+        showToast(`Need ${r.cost - state.points} more Gold!`);
+        return;
+      }
+      captureUndo();
+      state.points -= Number(r.cost);
+      state.redeemed.push({ title: r.title, cost: r.cost, date: getTodayStr() });
+      saveState();
+      showToast(`🎉 Claimed: ${r.title}!`, true);
+      renderRewards();
+    };
+
+    window.deleteReward = function(idx) {
+      captureUndo();
+      state.rewards.splice(idx, 1);
+      saveState();
+      showToast("Reward removed", true);
+      renderRewards();
+    };
+
+    document.getElementById("addRewardBtn").onclick = () => {
+      const title = document.getElementById("newRewardTitle").value.trim();
+      const cost = Math.max(5, parseInt(document.getElementById("newRewardCost").value || "80", 10));
+      const cap = document.getElementById("newRewardCap").value || "none";
+      if (!title) return;
+      state.rewards.push({ id: "r_" + Date.now(), title, cost, cap });
+      document.getElementById("newRewardTitle").value = "";
+      saveState();
+      renderRewards();
+    };
+
+    function escapeAttr(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderCustomise() {
+      const list = document.getElementById("templateTasksList");
+      list.innerHTML = "";
+      state.dailyTemplates.forEach((t, idx) => {
+        const row = document.createElement("div");
+        row.className = "task-item";
+
+        if (editingTemplateIndex === idx) {
+          const curCat = t.category || "Home";
+          row.innerHTML = `
+            <div class="template-edit-row">
+              <div class="template-edit-inputs">
+                <input type="text" id="editTemplateTitle_${idx}" value="${escapeAttr(t.title)}" placeholder="Quest title" />
+                <input type="number" id="editTemplatePts_${idx}" value="${Number(t.pts)}" min="1" max="500" style="max-width:74px;" />
+              </div>
+              <div class="template-edit-inputs">
+                <select id="editTemplateCat_${idx}" style="flex:1;">
+                  <option value="Home" ${curCat === "Home" ? "selected" : ""}>🏡 Home</option>
+                  <option value="Dog" ${curCat === "Dog" ? "selected" : ""}>🐾 Dog</option>
+                  <option value="Partner" ${curCat === "Partner" ? "selected" : ""}>💛 Partner</option>
+                  <option value="Self" ${curCat === "Self" ? "selected" : ""}>🌿 Self</option>
+                  <option value="Admin" ${curCat === "Admin" ? "selected" : ""}>📋 Admin</option>
+                </select>
+                <div class="template-edit-actions">
+                  <button class="btn btn-green" style="padding:5px 10px; font-size:0.7rem;" onclick="saveTemplateEdit(${idx})">Save</button>
+                  <button class="btn btn-outline" style="padding:5px 10px; font-size:0.7rem;" onclick="cancelTemplateEdit()">Cancel</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          const cat = t.category || "Home";
+          row.innerHTML = `
+            <div>
+              <div class="task-title">${t.title}</div>
+              <div class="task-meta">
+                <span class="mini-tag">${CAT_ICONS[cat] || "📌"} ${cat}</span>
+                <span>+${t.pts} Gold per day</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="btn btn-outline" style="padding:5px 9px; font-size:0.7rem;" onclick="startTemplateEdit(${idx})">Edit</button>
+              <button class="btn btn-danger" onclick="deleteTemplate(${idx})">Remove</button>
+            </div>
+          `;
+        }
+        list.appendChild(row);
+      });
+
+      document.getElementById("settingBonusPts").value = state.allClearBonus;
+      document.getElementById("settingBikeGoal").value = state.bikeGoal;
+      document.getElementById("lastBackupBadge").textContent = state.lastBackupDate
+        ? `Last backup: ${state.lastBackupDate}`
+        : "No backup yet";
+    }
+
+    window.startTemplateEdit = function(idx) {
+      editingTemplateIndex = idx;
+      renderCustomise();
+      const input = document.getElementById(`editTemplateTitle_${idx}`);
+      if (input) {
+        input.focus();
+        input.select();
+      }
+    };
+
+    window.cancelTemplateEdit = function() {
+      editingTemplateIndex = null;
+      renderCustomise();
+    };
+
+    window.saveTemplateEdit = function(idx) {
+      const t = state.dailyTemplates[idx];
+      if (!t) return;
+      const titleInput = document.getElementById(`editTemplateTitle_${idx}`);
+      const ptsInput = document.getElementById(`editTemplatePts_${idx}`);
+      const catInput = document.getElementById(`editTemplateCat_${idx}`);
+      const newTitle = titleInput ? titleInput.value.trim() : "";
+      const newPts = Math.max(1, parseInt(ptsInput ? ptsInput.value : t.pts, 10) || 1);
+      const newCat = catInput ? catInput.value : (t.category || "Home");
+      if (!newTitle) {
+        showToast("Please enter a quest title.");
+        return;
+      }
+      t.title = newTitle;
+      t.pts = newPts;
+      t.category = newCat;
+      editingTemplateIndex = null;
+      saveState();
+      showToast("✅ Daily quest updated!");
+      renderCustomise();
+      renderToday();
+      renderCalendar();
+      renderDashboard();
+    };
+
+    window.deleteTemplate = function(idx) {
+      captureUndo();
+      if (editingTemplateIndex === idx) editingTemplateIndex = null;
+      state.dailyTemplates.splice(idx, 1);
+      saveState();
+      showToast("Routine quest removed", true);
+      renderCustomise();
+      renderToday();
+      renderCalendar();
+    };
+
+    document.getElementById("addTemplateBtn").onclick = () => {
+      const title = document.getElementById("newTemplateTitle").value.trim();
+      const pts = Math.max(1, parseInt(document.getElementById("newTemplatePts").value || "15", 10));
+      const category = document.getElementById("newTemplateCat").value || "Home";
+      if (!title) return;
+      state.dailyTemplates.push({ id: "t_" + Date.now(), title, pts, category });
+      document.getElementById("newTemplateTitle").value = "";
+      saveState();
+      renderCustomise();
+      renderToday();
+      renderCalendar();
+    };
+
+    document.getElementById("saveSettingsBtn").onclick = () => {
+      state.allClearBonus = Math.max(0, parseInt(document.getElementById("settingBonusPts").value || "25", 10));
+      state.bikeGoal = Math.max(10, parseInt(document.getElementById("settingBikeGoal").value || "500", 10));
+      saveState();
+      showToast("✅ Guild settings saved!");
+      renderAll();
+    };
+
+    function csvEscape(val) {
+      const str = String(val ?? "");
+      if (str.includes(",") || str.includes('"') || str.includes("\n")) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    }
+
+    function buildCsvContent() {
+      const allDates = Array.from(new Set([
+        ...Object.keys(state.days),
+        ...state.bikeLogs.map(b => b.date)
+      ])).sort();
+
+      const rows = [
+        ["Date", "Status", "Completed Tasks", "Total Daily Tasks", "All-Clear Bonus", "Bike Minutes", "Completed Task Details"].join(",")
+      ];
+
+      allDates.forEach(dateStr => {
+        const rec = state.days[dateStr];
+        const completedTitles = [];
+        let doneCount = 0;
+
+        if (rec) {
+          state.dailyTemplates.forEach(t => {
+            if (rec.completedIds.includes(t.id)) {
+              doneCount++;
+              completedTitles.push(t.title);
+            }
+          });
+          rec.extraTasks.forEach(t => {
+            if (t.done) {
+              doneCount++;
+              completedTitles.push(t.title);
+            }
+          });
+        }
+
+        const totalTasks = state.dailyTemplates.length + (rec ? rec.extraTasks.length : 0);
+        const dayBike = state.bikeLogs.filter(b => b.date === dateStr).reduce((s, b) => s + Number(b.mins), 0);
+        const isAllClear = totalTasks > 0 && doneCount === totalTasks;
+        const status = isAllClear ? "All-Clear" : (doneCount > 0 || dayBike > 0 ? "Partial" : "Planned/Empty");
+
+        rows.push([
+          dateStr,
+          status,
+          doneCount,
+          totalTasks,
+          rec && rec.bonusClaimed ? "Yes" : "No",
+          dayBike,
+          completedTitles.join(" | ")
+        ].map(csvEscape).join(","));
+      });
+
+      return rows.join("\n");
+    }
+
+    async function exportFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const file = new File([blob], filename, { type: mimeType });
+
+      state.lastBackupDate = getTodayStr();
+      saveState();
+      renderCustomise();
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: filename });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`📥 Exported ${filename}`);
+    }
+
+    function triggerCsvExport() {
+      const csv = buildCsvContent();
+      exportFile(`quest-planner-${getTodayStr()}.csv`, csv, "text/csv;charset=utf-8");
+    }
+
+    document.getElementById("exportCsvBtn").onclick = triggerCsvExport;
+    document.getElementById("dashExportCsvBtn").onclick = triggerCsvExport;
+
+    document.getElementById("exportJsonFileBtn").onclick = () => {
+      exportFile(`quest-planner-backup-${getTodayStr()}.json`, JSON.stringify(state, null, 2), "application/json");
+    };
+
+    document.getElementById("exportBackupBtn").onclick = async () => {
+      const backupStr = JSON.stringify(state);
+      try {
+        await navigator.clipboard.writeText(backupStr);
+        state.lastBackupDate = getTodayStr();
+        saveState();
+        renderCustomise();
+        showToast("📋 Backup copied to clipboard!");
+      } catch (e) {
+        prompt("Copy this backup code and save it in Notes:", backupStr);
+      }
+    };
+
+    document.getElementById("importBackupBtn").onclick = () => {
+      const pasted = prompt("Paste your saved backup code here:");
+      if (!pasted) return;
+      try {
+        const parsed = JSON.parse(pasted);
+        if (parsed && typeof parsed.points === "number") {
+          state = { ...JSON.parse(JSON.stringify(defaultData)), ...parsed };
+          saveState();
+          renderAll();
+          showToast("✅ Backup restored!");
+        } else {
+          alert("That backup code didn't look valid.");
+        }
+      } catch (e) {
+        alert("Could not read that backup code.");
+      }
+    };
+
+    function renderAll() {
+      updateHeader();
+      renderCalendar();
+      renderToday();
+      renderQuests();
+      renderDashboard();
+      renderRewards();
+      renderCustomise();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
