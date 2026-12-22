@@ -82,8 +82,8 @@
       background: linear-gradient(180deg, #3d2513 0%, #241409 100%);
       border-bottom: 3px solid var(--guild-gold);
       box-shadow: 0 4px 14px rgba(42, 24, 12, 0.35);
-      padding: 10px 14px 12px;
-      padding-top: calc(12px + env(safe-area-inset-top));
+      padding: 12px 14px 13px;
+      padding-top: calc(14px + env(safe-area-inset-top));
       position: sticky;
       top: 0;
       z-index: 100;
@@ -105,18 +105,10 @@
     .app-title {
       font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
       color: var(--guild-gold-light);
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       letter-spacing: 1.5px;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
       text-align: center;
-    }
-
-    .app-sub {
-      text-align: center;
-      font-size: 0.75rem;
-      font-style: italic;
-      color: #d7c097;
-      margin-top: 1px;
     }
 
     .guild-ribbon {
@@ -126,8 +118,8 @@
       display: flex;
       justify-content: space-around;
       align-items: center;
-      padding: 6px 10px;
-      margin: 9px auto 0;
+      padding: 7px 10px;
+      margin: 10px auto 0;
       max-width: 540px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), inset 0 0 8px rgba(180, 134, 54, 0.25);
       gap: 6px;
@@ -136,18 +128,35 @@
     .ribbon-stat {
       font-family: 'Cinzel', Georgia, serif;
       color: var(--guild-dark);
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       font-weight: 800;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       white-space: nowrap;
     }
 
     .ribbon-divider {
       width: 1px;
-      height: 14px;
+      height: 15px;
       background: #c5a059;
+    }
+
+    /* Inline Medieval Icons */
+    .ico-inline {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      vertical-align: -3px;
+      flex-shrink: 0;
+    }
+
+    .ico-badge {
+      width: 15px;
+      height: 15px;
+      display: inline-block;
+      vertical-align: -2px;
+      margin-right: 3px;
     }
 
     /* Main Container & Tab Sections */
@@ -213,6 +222,9 @@
       font-weight: 800;
       color: var(--guild-brown);
       letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .small-note {
@@ -232,6 +244,9 @@
       color: var(--guild-brown);
       border: 1px solid #c39b4b;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
 
     .badge-blue {
@@ -262,6 +277,9 @@
       border-radius: 999px;
       padding: 2px 8px;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
 
     /* Calendar Ledger */
@@ -378,16 +396,18 @@
       justify-content: flex-end;
       gap: 2px;
       width: 100%;
-      font-size: 0.62rem;
       line-height: 1;
     }
 
-    .dot-bike::after {
-      content: '🚴';
+    .cal-steed-ico {
+      width: 11px;
+      height: 11px;
+      display: inline-block;
     }
 
     .dot-plan::after {
       content: '📜';
+      font-size: 0.62rem;
     }
 
     .cal-legend {
@@ -413,39 +433,6 @@
       height: 11px;
       border-radius: 3px;
       display: inline-block;
-    }
-
-    /* Custom Day Colour Swatches */
-    .swatch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 9px;
-      padding-top: 8px;
-      border-top: 1px dashed #d8be8c;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .swatches {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-    }
-
-    .swatch {
-      width: 23px;
-      height: 23px;
-      border-radius: 50%;
-      border: 1.5px solid var(--guild-brown-light);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-      cursor: pointer;
-    }
-
-    .swatch:active {
-      transform: scale(0.9);
     }
 
     /* Engraved Gold Progress Bars */
@@ -686,6 +673,9 @@
       font-weight: 700;
       color: #8a5d10;
       margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     /* 5-Tab Medieval Bottom Navigation */
@@ -752,6 +742,25 @@
 
   <div id="toast" class="toast">✨ +10 Gold!</div>
 
+  <!-- Reusable SVG Templates (Gold Pouch & Medieval Steed/Horseshoe) -->
+  <svg id="svg-defs" style="display:none;" aria-hidden="true">
+    <defs>
+      <g id="icon-gold-pouch">
+        <path d="M9.5 4.2L8.2 2.4h7.6l-1.3 1.8c2.9 1.6 5.5 4.7 5.5 9.6 0 4.6-3.4 7.7-8 7.7s-8-3.1-8-7.7c0-4.9 2.6-8 5.5-9.6z" fill="#b57d18" stroke="#53351b" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M8.7 5.2h6.6" stroke="#f5e6b3" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="12" cy="13.5" r="3.4" fill="#f2cf66" stroke="#7c562b" stroke-width="1.1"/>
+        <path d="M12 11.7v3.6M10.9 13.5h2.2" stroke="#7c562b" stroke-width="1.1" stroke-linecap="round"/>
+      </g>
+      <g id="icon-medieval-steed">
+        <path d="M12 3.2c-4.7 0-8.2 3.7-8.2 8.7 0 4.5 2.4 8.2 4.3 8.9 1.1.4 1.8-.5 1.5-1.7-.4-1.5-.8-2.9-.8-4.5 0-2.5 1.4-4.2 3.2-4.2s3.2 1.7 3.2 4.2c0 1.6-.4 3-.8 4.5-.3 1.2.4 2.1 1.5 1.7 1.9-.7 4.3-4.4 4.3-8.9 0-5-3.5-8.7-8.2-8.7z" fill="#9c6c2d" stroke="#4a2f18" stroke-width="1.4" stroke-linejoin="round"/>
+        <circle cx="8.6" cy="17.8" r="1" fill="#f5e6b3"/>
+        <circle cx="15.4" cy="17.8" r="1" fill="#f5e6b3"/>
+        <circle cx="7.4" cy="13.4" r="0.9" fill="#f5e6b3"/>
+        <circle cx="16.6" cy="13.4" r="0.9" fill="#f5e6b3"/>
+      </g>
+    </defs>
+  </svg>
+
   <!-- Medieval Guild Header -->
   <header class="topbar">
     <div class="topbar-crest-row">
@@ -761,10 +770,12 @@
       </svg>
       <h1 class="app-title">Quest Planner</h1>
     </div>
-    <div class="app-sub" id="headerSubtitle">Guild Ledger for Real-Life Quests</div>
 
     <div class="guild-ribbon">
-      <div class="ribbon-stat">🪙 <span id="pointsDisplay">0</span> Gold</div>
+      <div class="ribbon-stat">
+        <svg class="ico-inline" viewBox="0 0 24 24"><use href="#icon-gold-pouch"></use></svg>
+        <span id="pointsDisplay">0</span> Gold
+      </div>
       <div class="ribbon-divider"></div>
       <div class="ribbon-stat">🔥 <span id="headerStreakDisplay">0</span> Streak</div>
       <div class="ribbon-divider"></div>
@@ -792,20 +803,11 @@
         <div class="cal-legend">
           <span class="legend-chip"><span class="legend-box" style="background:#44774c;"></span> 100% (★)</span>
           <span class="legend-chip"><span class="legend-box" style="background:#dd9438;"></span> Partial</span>
-          <span class="legend-chip">🚴 Ride</span>
+          <span class="legend-chip">
+            <svg class="cal-steed-ico" viewBox="0 0 24 24"><use href="#icon-medieval-steed"></use></svg>
+            Ride
+          </span>
           <span class="legend-chip">📜 Planned Quest</span>
-        </div>
-
-        <div class="swatch-row">
-          <span>Tint selected day:</span>
-          <div class="swatches">
-            <div class="swatch" style="background:#f5ead2;" title="Auto" onclick="setCustomDayColor('')"></div>
-            <div class="swatch" style="background:#e8a598;" title="Rose" onclick="setCustomDayColor('#e8a598')"></div>
-            <div class="swatch" style="background:#ebd078;" title="SunGold" onclick="setCustomDayColor('#ebd078')"></div>
-            <div class="swatch" style="background:#8ec49e;" title="Sage" onclick="setCustomDayColor('#8ec49e')"></div>
-            <div class="swatch" style="background:#99bdd9;" title="Sky" onclick="setCustomDayColor('#99bdd9')"></div>
-            <div class="swatch" style="background:#c5aad9;" title="Lavender" onclick="setCustomDayColor('#c5aad9')"></div>
-          </div>
         </div>
       </div>
 
@@ -834,13 +836,31 @@
       </div>
     </div>
 
-    <!-- TAB 2: MISSIONS, EXERCISE BIKE & SIDE QUESTS -->
+    <!-- TAB 2: GUILD MISSIONS, STEED TRAINING & SIDE QUESTS -->
     <div id="tab-quests" class="section">
 
-      <!-- Exercise Bike Challenge -->
+      <!-- Longer-Term Guild Missions (Top) -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">🚴 Steed Training • Bike</h2>
+          <h2 class="card-title">🏰 Guild Missions</h2>
+          <span class="badge badge-purple">Multi-Step</span>
+        </div>
+        <div id="missionsList"></div>
+        <div class="input-row">
+          <input type="text" id="newMissionTitle" placeholder="New mission (e.g. Meal prep 4 weeks)" />
+          <input type="number" id="newMissionSteps" value="4" min="1" max="100" style="max-width:68px;" title="Total steps" />
+          <input type="number" id="newMissionPts" value="100" min="5" max="2000" style="max-width:76px;" title="Reward gold" />
+          <button class="btn btn-purple" id="addMissionBtn">+ Add</button>
+        </div>
+      </div>
+
+      <!-- Steed Training / Exercise Bike Challenge (Below Guild Missions) -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg class="ico-inline" viewBox="0 0 24 24"><use href="#icon-medieval-steed"></use></svg>
+            Steed Training • Bike
+          </h2>
           <span class="badge badge-blue" id="bikeTotalBadge">0 / 500 mins</span>
         </div>
         <div class="progress-wrap">
@@ -854,21 +874,6 @@
         </div>
 
         <div id="bikeHistoryList" style="margin-top:12px;"></div>
-      </div>
-
-      <!-- Longer-Term Guild Missions -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">🏰 Guild Missions</h2>
-          <span class="badge badge-purple">Multi-Step</span>
-        </div>
-        <div id="missionsList"></div>
-        <div class="input-row">
-          <input type="text" id="newMissionTitle" placeholder="New mission (e.g. Meal prep 4 weeks)" />
-          <input type="number" id="newMissionSteps" value="4" min="1" max="100" style="max-width:68px;" title="Total steps" />
-          <input type="number" id="newMissionPts" value="100" min="5" max="2000" style="max-width:76px;" title="Reward gold" />
-          <button class="btn btn-purple" id="addMissionBtn">+ Add</button>
-        </div>
       </div>
 
       <!-- Side Quests -->
@@ -933,8 +938,14 @@
     <div id="tab-rewards" class="section">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">🪙 Guild Treasury Shop</h2>
-          <span class="badge badge-green">Purse: <span id="shopPointsDisplay">0</span>g</span>
+          <h2 class="card-title">
+            <svg class="ico-inline" viewBox="0 0 24 24"><use href="#icon-gold-pouch"></use></svg>
+            Guild Treasury Shop
+          </h2>
+          <span class="badge badge-green">
+            <svg class="ico-badge" viewBox="0 0 24 24"><use href="#icon-gold-pouch"></use></svg>
+            Purse: <span id="shopPointsDisplay">0</span>g
+          </span>
         </div>
         <p class="small-note" style="margin-top:0;">Spend your hard-earned Gold on guilt-free gaming, treats, and rest!</p>
 
@@ -1027,7 +1038,7 @@
     </button>
     <button class="nav-btn" data-tab="tab-rewards">
       <span class="nav-icon">
-        <svg viewBox="0 0 24 24"><path d="M20 7h-1.2A3 3 0 0 0 16 3c-1.4 0-2.8.9-4 2.4C10.8 3.9 9.4 3 8 3a3 3 0 0 0-2.8 4H4c-1.1 0-2 .9-2 2v2c0 .6.4 1 1 1h1v7c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7h1c.6 0 1-.4 1-1V9c0-1.1-.9-2-2-2zm-12-2c.8 0 1.8.8 2.7 2H8a1 1 0 0 1 0-2zm8 0a1 1 0 0 1 0 2h-2.7c.9-1.2 1.9-2 2.7-2zm-5 14H6v-7h5v7zm7 0h-5v-7h5v7z"/></svg>
+        <svg viewBox="0 0 24 24"><use href="#icon-gold-pouch"></use></svg>
       </span>
       <span>Shop</span>
     </button>
@@ -1229,9 +1240,7 @@
         const doneExtras = rec ? rec.extraTasks.filter(t => t.done).length : 0;
         const doneCount = doneTemplates + doneExtras;
 
-        if (rec && rec.customColor) {
-          cell.style.background = rec.customColor;
-        } else if (totalTasks > 0 && doneCount === totalTasks) {
+        if (totalTasks > 0 && doneCount === totalTasks) {
           cell.classList.add("complete");
         } else if (doneCount > 0) {
           cell.classList.add("partial");
@@ -1245,9 +1254,13 @@
         dots.className = "cal-dots";
         const rodeBike = state.bikeLogs.some(b => b.date === dateStr);
         if (rodeBike) {
-          const bDot = document.createElement("span");
-          bDot.className = "dot-bike";
-          dots.appendChild(bDot);
+          const bSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          bSvg.setAttribute("class", "cal-steed-ico");
+          bSvg.setAttribute("viewBox", "0 0 24 24");
+          const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+          use.setAttribute("href", "#icon-medieval-steed");
+          bSvg.appendChild(use);
+          dots.appendChild(bSvg);
         }
         if (rec && rec.extraTasks && rec.extraTasks.length > 0) {
           const pDot = document.createElement("span");
@@ -1266,11 +1279,8 @@
       }
     }
 
-    window.setCustomDayColor = function(color) {
-      const rec = getDayRecord(selectedDate);
-      rec.customColor = color;
-      saveState();
-      renderCalendar();
+    window.setCustomDayColor = function() {
+      // Custom day tinting removed for cleaner medieval ledger styling
     };
 
     document.getElementById("prevMonthBtn").onclick = () => {
@@ -1468,7 +1478,7 @@
       state.bikeLogs.slice().reverse().slice(0, 5).forEach(log => {
         const div = document.createElement("div");
         div.className = "task-item";
-        div.innerHTML = `<div><strong>🚴 ${log.mins} mins</strong> <span class="small-note">on ${log.date}</span></div><span class="pts-tag">+${log.mins}g</span>`;
+        div.innerHTML = `<div><svg class="ico-inline" viewBox="0 0 24 24"><use href="#icon-medieval-steed"></use></svg> <strong>${log.mins} mins</strong> <span class="small-note">on ${log.date}</span></div><span class="pts-tag">+${log.mins}g</span>`;
         bikeList.appendChild(div);
       });
 
@@ -1526,7 +1536,7 @@
       state.points += mins;
       input.value = "";
       saveState();
-      showToast(`🚴 +${mins} mins & +${mins} Gold!`);
+      showToast(`🐎 +${mins} mins & +${mins} Gold!`);
       renderQuests();
       renderCalendar();
     };
@@ -1695,7 +1705,10 @@
         card.innerHTML = `
           <div>
             <div class="reward-title">${r.title}</div>
-            <div class="reward-sub">🪙 Cost: ${r.cost} Gold</div>
+            <div class="reward-sub">
+              <svg class="ico-badge" viewBox="0 0 24 24"><use href="#icon-gold-pouch"></use></svg>
+              Cost: ${r.cost} Gold
+            </div>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
             <button class="btn" style="${canAfford ? "" : "opacity:0.45;"}" onclick="redeemReward(${idx})">Claim</button>
